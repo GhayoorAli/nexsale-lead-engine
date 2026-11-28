@@ -121,7 +121,7 @@ function renderDashboard(input) {
   const upcoming = d.upcoming.map((m) => `<li><b>${esc(berlin(m.when))}</b> · ${esc(m.company || '')}${m.contact ? ' (' + esc(m.contact) + ')' : ''}</li>`).join('') || '<li>Keine anstehenden Termine.</li>';
   const filter = [`<a href="?" class="${d.selected ? '' : 'on'}">Alle Clients</a>`].concat(d.clients.map((k) => `<a href="?client=${esc(k.id)}" class="${d.selected === k.id ? 'on' : ''}">${esc(k.name)}</a>`)).join('');
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="60">
-<title>Nexsale Dashboard</title><style>
+<title>Sales Lead Engine Dashboard</title><style>
 :root{--bg:#f7f7f5;--card:#fcfcfb;--text:#1b1b1a;--muted:#666660;--line:#e6e5e0;--accent:#2a78d6;--track:#e9eef6;--good:#0ca30c;--goodtext:#006300;--warn:#fab219;--warntext:#8a5a00}
 @media (prefers-color-scheme:dark){:root{--bg:#121211;--card:#1a1a19;--text:#ecebe6;--muted:#a3a29b;--line:#2e2e2b;--accent:#3987e5;--track:#262a31;--good:#0ca30c;--goodtext:#5fd35f;--warn:#fab219;--warntext:#fab219}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -140,7 +140,7 @@ function renderDashboard(input) {
 .tag{font-size:11px;border:1px solid var(--line);border-radius:10px;padding:0 6px;color:var(--muted)}
 @media (max-width:700px){.two{grid-template-columns:1fr}.fr{grid-template-columns:110px 1fr 70px}.v{font-size:22px}}
 </style></head><body><div class="wrap">
-<div class="top"><h1>Nexsale · Dashboard</h1><small>Stand ${esc(berlin(new Date(d.now).toISOString()))} · aktualisiert sich jede Minute</small></div>
+<div class="top"><h1>Sales Lead Engine · Dashboard</h1><small>Stand ${esc(berlin(new Date(d.now).toISOString()))} · aktualisiert sich jede Minute</small></div>
 <nav class="filter" aria-label="Client">${filter}</nav>
 <h2>Garantie</h2><div class="cards">${guarantee || '<div class="card">Keine Clients.</div>'}</div>
 <h2>Kennzahlen (alle Kampagnen der Auswahl)</h2><div class="tiles">${tiles}</div>

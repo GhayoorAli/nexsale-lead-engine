@@ -1,10 +1,10 @@
-# Nexsale Lead Engine – Handover Guide
+# Sales Lead Engine – Handover Guide
 
 This guide is for someone who has **never seen this project**. Follow it from top to bottom and you will have the complete
 system running on your own Mac, launch campaigns in three clicks, and know how to test, operate, change and troubleshoot it.
 
 Keep the safety rule in mind from the first minute: **test mode is on by default**. Every email the system writes for a
-prospect goes only to your own test inbox (marked with the hidden header `X-Nexsale-Test: true`); internal notifications go
+prospect goes only to your own test inbox (marked with the hidden header `X-Sales-Lead-Engine-Test: true`); internal notifications go
 only to the sender inbox. Real companies receive nothing until the go-live checklist in section 9 is done.
 
 ---
@@ -33,7 +33,7 @@ only to the sender inbox. Real companies receive nothing until the go-live check
 Add clients, start campaigns, review leads and emails, launch, pause, approve replies, handle meetings and see the results –
 without touching Airtable or n8n. Slack sends notifications and offers the same quick buttons.
 
-Nexsale is a B2B outbound agency: it finds companies, writes them personal emails, reads the replies and books meetings.
+Sales Lead Engine is a B2B outbound agency: it finds companies, writes them personal emails, reads the replies and books meetings.
 This system automates that so **one person launches a campaign in three clicks** and a person is asked again only when the
 AI is unsure about a reply.
 
@@ -49,12 +49,12 @@ AI is unsure about a reply.
 
 The **Client** field in the form decides on whose behalf the system writes:
 
-| | Nexsale's own outreach | Client campaign |
+| | Sales Lead Engine's own outreach | Client campaign |
 |---|---|---|
-| Client field | leave empty (or "Nexsale GmbH") | e.g. "Real Service GmbH" |
-| Who writes | David Gretschmann, Geschäftsführer, Nexsale GmbH | the client's contact person |
-| What is offered | Nexsale's service (winning new customers) | the client's service (e.g. cleaning) |
-| Who receives it | companies Nexsale wants as clients | the client's potential customers |
+| Client field | leave empty (or "Sales Lead Engine") | e.g. "Real Service GmbH" |
+| Who writes | David Gretschmann, Geschäftsführer, Sales Lead Engine | the client's contact person |
+| What is offered | Sales Lead Engine's service (winning new customers) | the client's service (e.g. cleaning) |
+| Who receives it | companies Sales Lead Engine wants as clients | the client's potential customers |
 
 Everything client-specific (sender, offer, signature, legal footer, booking link, qualifying questions) comes from the
 client's record in Airtable, so a new client needs **no code change** (section 4).
@@ -109,7 +109,7 @@ Every step ends with a **Check** – do not continue until it passes. All comman
 ### 3.1 Get the project and its tools
 
 ```bash
-cd nexsale-lead-engine
+cd sales-lead-engine
 npm install
 uv venv --python 3.11 .venv
 uv pip install --python .venv requests python-dotenv pytest
@@ -189,7 +189,7 @@ works and blocks everything except Slack clicks), and http://localhost:5678/webh
 
 ### 3.5 Airtable (the database)
 
-1. Create an empty base, e.g. "Nexsale Lead Engine". Its id (`app…`) is in the URL.
+1. Create an empty base, e.g. "Sales Lead Engine". Its id (`app…`) is in the URL.
 2. https://airtable.com/create/tokens → **Create token** with scopes `data.records:read`, `data.records:write`,
    `schema.bases:read`, `schema.bases:write` and access to that base.
 3. In `.env`: `AIRTABLE_PAT=<token>` and `AIRTABLE_BASE_ID=<app…>`.
@@ -201,7 +201,7 @@ works and blocks everything except Slack clicks), and http://localhost:5678/webh
 ```
 
 **Check:** the base has the tables Clients, Campaigns, Leads, Emails, Replies, Meetings, Blocklist, Logs, Tasks, and
-Clients contains "Nexsale GmbH" (default) and "Real Service GmbH". Both scripts are safe to run again.
+Clients contains "Sales Lead Engine" (default) and "Real Service GmbH". Both scripts are safe to run again.
 
 ### 3.6 Google Places API (finding companies)
 
@@ -222,7 +222,7 @@ Each Google request returns up to 20 companies; a 10-company campaign uses exact
 n8n sends from the **sender** account and watches its inbox for replies. Google needs an OAuth app for this:
 
 1. Google Cloud (same project) → **APIs & Services → Library → Gmail API → Enable**.
-2. **OAuth consent screen** → External → app name "Nexsale Lead Engine", support email = sender → add the **sender** address
+2. **OAuth consent screen** → External → app name "Sales Lead Engine", support email = sender → add the **sender** address
    as **test user** → save. (Status "Testing" is fine.)
 3. **Credentials → Create credentials → OAuth client ID** → type **Web application** → Authorized redirect URI:
    `http://localhost:5678/rest/oauth2-credential/callback` → create → copy client ID and secret.
@@ -286,7 +286,7 @@ docker compose up -d --force-recreate n8n      # reads the final .env
 The script imports all 23 workflows into n8n (or updates them – it matches by name), connects them with each other and
 with the Gmail credential, and activates every workflow that has a trigger.
 
-**Check:** in http://localhost:5678 all "Nexsale …" workflows are listed; those with a trigger show **Active** (13, 14 and
+**Check:** in http://localhost:5678 all "Sales Lead Engine …" workflows are listed; those with a trigger show **Active** (13, 14 and
 15 are sub-workflows and stay inactive, that is correct).
 
 ---
@@ -300,7 +300,7 @@ edit it. Each client is one company the system writes for. The form checks the i
 | Field | Meaning | Example |
 |---|---|---|
 | `name` | exact name typed in the form's Client field | Real Service GmbH |
-| `is_default` | ✔ on exactly one client: used when the form's Client field is empty | ✔ on Nexsale GmbH |
+| `is_default` | ✔ on exactly one client: used when the form's Client field is empty | ✔ on Sales Lead Engine |
 | `sender_name`, `sender_title`, `sender_company` | the signature and "Mein Name ist …" | Laura Schmidt, Vertrieb, Real Service GmbH |
 | `sender_phone`, `sender_website` | optional signature lines | +49 30 …, https://… |
 | `sender_company_footer` | legal footer line (Impressum data: company, address, managing director, register) | Real Service GmbH · Musterstr. 1 · … |
@@ -319,7 +319,7 @@ own `industry`, the Control Center (campaign page and list, and right after crea
 deliver there, or emails to competitors.
 
 The demo data contains two clients:
-- **Nexsale GmbH:** real public Impressum data, signed by David Gretschmann.
+- **Sales Lead Engine:** real public Impressum data, signed by David Gretschmann.
 - **Real Service GmbH:** the sender "Laura Schmidt", the footer and the offer are **placeholders**. Replace them with the
   client's real data before using them outside a demo.
 
@@ -337,8 +337,8 @@ Run these in order. Each takes a minute.
 |---|---|---|
 | 1 | Open http://localhost:5678/webhook/app and log in (`CONTROL_USER` / `CONTROL_PASSWORD`) | the Control Center "Übersicht" with your clients |
 | 2 | **+ Neue Kampagne** | the campaign form with the client dropdown |
-| 3 | Start a campaign: name "Test Leipzig", client Nexsale GmbH, industry "Reinigungsunternehmen", city "Leipzig", size 10-49, target role "Geschäftsführer, Inhaber", Max leads 15 | the campaign page; leads appear within about a minute, status changes to Ready |
-| 4 | Slack #leads | "Campaign ready: Test Leipzig", For Nexsale GmbH, 3 samples, buttons |
+| 3 | Start a campaign: name "Test Leipzig", client Sales Lead Engine, industry "Reinigungsunternehmen", city "Leipzig", size 10-49, target role "Geschäftsführer, Inhaber", Max leads 15 | the campaign page; leads appear within about a minute, status changes to Ready |
+| 4 | Slack #leads | "Campaign ready: Test Leipzig", For Sales Lead Engine, 3 samples, buttons |
 | 5 | Press **Approve and launch** (in Slack or on the campaign page in the Control Center) | status Live; Slack shows "Approve and launch by …" and "… is live" |
 | 6 | Test prospect inbox (check Spam the first time) | the first emails, signed by the client's sender (they look exactly like real ones; the sender inbox also gets the internal "Kampagne bereit" email) |
 | 7 | Reply to one: *Klingt interessant, haben Sie nächste Woche Zeit?* | within ~2 minutes: an answer with the booking link and the qualifying questions in the same thread; Slack "Auto-answered …" |
@@ -377,7 +377,7 @@ Use **Control Center → + Neue Kampagne** (recommended) or the standalone form 
 | Field | What to enter | Tips |
 |---|---|---|
 | Campaign name | anything you recognise later | "Hausverwaltungen Berlin – Real Service" |
-| Client | empty = default client (Nexsale); otherwise the exact client name from Airtable | a typo stops the run with "Unknown client" |
+| Client | empty = default client (Sales Lead Engine); otherwise the exact client name from Airtable | a typo stops the run with "Unknown client" |
 | Industry (search term) | what you would type into Google Maps, in German | "Hausverwaltung", "Steuerberater", "Reinigungsunternehmen" – one industry per campaign |
 | City | the city | Berlin, Hamburg, München and Wien are also searched district by district, so more companies are found there; other cities give at most 60 |
 | Company size range | recorded for reporting | Google Maps has no employee counts, so it does not filter |
@@ -401,7 +401,7 @@ Press **Submit**. You land on the **live status page**:
   - checks that the email domain can receive mail,
   - scores the lead.
 - **Rejected with a reason**, visible in Airtable: no Impressum, no email, score below 50, same person as another lead.
-- **Email writing:** the AI writes 4 emails in the client's name. Code checks Nexsale's own rules:
+- **Email writing:** the AI writes 4 emails in the client's name. Code checks Sales Lead Engine's own rules:
   - email 1 under 90 words, in at least 2 paragraphs,
   - follow-ups at most 50 words,
   - subject at most 5 words,
@@ -520,7 +520,7 @@ qualified to buy; No-show or a later "no" → closed lost.
 | Sent emails | sender Gmail → Sent; test emails arrive in the test prospect inbox |
 | Every workflow run, step by step | http://localhost:5678 → Executions |
 | Deals | HubSpot → Deals |
-| Inbound quiz (leads that contact Nexsale) | http://localhost:5678/form/inbound-quiz |
+| Inbound quiz (leads that contact Sales Lead Engine) | http://localhost:5678/form/inbound-quiz |
 
 **Delete a person (GDPR request):** this removes the lead and everything about them, and keeps only a Blocklist entry.
 
@@ -534,7 +534,7 @@ curl -X POST http://localhost:5678/webhook/delete-lead -H "Content-Type: applica
 
 | Setting in `.env` | Effect |
 |---|---|
-| `DEMO_MODE=true` | every prospect email goes to `TEST_PROSPECT_EMAIL`, internal notifications to `SENDER_EMAIL`; all marked with the header `X-Nexsale-Test: true`; days become minutes |
+| `DEMO_MODE=true` | every prospect email goes to `TEST_PROSPECT_EMAIL`, internal notifications to `SENDER_EMAIL`; all marked with the header `X-Sales-Lead-Engine-Test: true`; days become minutes |
 | `TEST_RECIPIENT_ALLOWLIST` | a guard right before the only send node stops the run if any recipient is not on this list (empty list = nothing is sent) |
 | `ALLOW_REAL_SENDING=false` | even with `DEMO_MODE=false`, real sending stays blocked until this is `true` |
 | Blocklist (Airtable) | checked before every single email |
@@ -572,7 +572,7 @@ npm run scan:secrets                       # no key or token in any file except 
 
 ```bash
 .venv/bin/python tests/mock_server/server.py &
-docker compose -p nexsale-test -f docker-compose.yml -f docker-compose.test.yml up -d
+docker compose -p sales-lead-engine-test -f docker-compose.yml -f docker-compose.test.yml up -d
 .venv/bin/python tests/n8n_bootstrap.py
 .venv/bin/python setup/deploy_workflows.py --test-stack
 ```

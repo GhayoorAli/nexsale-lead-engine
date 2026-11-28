@@ -76,19 +76,19 @@ def test_seed_creates_client_campaign_and_five_leads(mock):
     base = seed.Base("mock", "appMOCK", mock + "/airtable/v0")
     r = seed.seed(base, "http://localhost:1", replies=False, log=lambda *_: None)
     st = requests.get(mock + "/_control/state", timeout=3).json()["airtable"]
-    # two clients: Nexsale itself (default, own outreach) and Real Service (client campaigns)
-    assert sorted(c["fields"]["name"] for c in st["Clients"]) == ["Nexsale GmbH", "Real Service GmbH"]
-    assert [c["fields"]["name"] for c in st["Clients"] if c["fields"].get("is_default")] == ["Nexsale GmbH"]
+    # two clients: Sales Lead Engine itself (default, own outreach) and Real Service (client campaigns)
+    assert sorted(c["fields"]["name"] for c in st["Clients"]) == ["Real Service GmbH", "Sales Lead Engine"]
+    assert [c["fields"]["name"] for c in st["Clients"] if c["fields"].get("is_default")] == ["Sales Lead Engine"]
     assert len(st["Leads"]) == 5 and len(st["Emails"]) == 5
     assert all(l["fields"]["email"].endswith(".example") for l in st["Leads"])  # fictional addresses only
     r2 = seed.seed(base, "http://localhost:1", replies=False, leads=False, log=lambda *_: None)
     assert r2["client"] == r["client"]  # client is reused, not duplicated
     assert len(requests.get(mock + "/_control/state", timeout=3).json()["airtable"]["Clients"]) == 2  # nothing duplicated
-    # a base that already has Nexsale but not Real Service: only Real Service is added
+    # a base that already has Sales Lead Engine but not Real Service: only Real Service is added
     rs = [c for c in requests.get(mock + "/_control/state", timeout=3).json()["airtable"]["Clients"] if c["fields"]["name"] == "Real Service GmbH"][0]
     requests.delete(mock + "/airtable/v0/appMOCK/Clients", params={"records[]": rs["id"]}, timeout=3)
     seed.seed(base, "http://localhost:1", replies=False, leads=False, log=lambda *_: None)
-    assert sorted(c["fields"]["name"] for c in requests.get(mock + "/_control/state", timeout=3).json()["airtable"]["Clients"]) == ["Nexsale GmbH", "Real Service GmbH"]
+    assert sorted(c["fields"]["name"] for c in requests.get(mock + "/_control/state", timeout=3).json()["airtable"]["Clients"]) == ["Real Service GmbH", "Sales Lead Engine"]
 
 
 def test_seed_reply_fixtures_cover_five_categories():

@@ -2,7 +2,7 @@ const V = require('../validateEmails');
 const VA = require('../validators');
 const REM = require('../reminders');
 
-const client = { sender_name: 'Anna Berger', sender_title: 'Business Development', sender_company: 'Nexsale GmbH', sender_phone: '+49 30 1234567', sender_website: 'nexsale.de' };
+const client = { sender_name: 'Anna Berger', sender_title: 'Business Development', sender_company: 'Sales Lead Engine', sender_phone: '+49 30 1234567', sender_website: 'sales-lead-engine.example' };
 
 test('offerText: client offer wins, default has no numbers or promises', () => {
   expect(V.offerText({ offer: 'Unser Angebot.' }, 'X')).toBe('Unser Angebot.');
@@ -18,7 +18,7 @@ test('auto-answer to an interested lead gets the same formal frame', () => {
   const p = VA.prepareByPrompt('interested_reply', { body: 'Guten Tag Herr Oral,\n\nvielen Dank für Ihre Rückmeldung. Termin: https://calendly.com/x\n\nViele Grüße\nAnna Berger' }, frame, V);
   expect(p.body).toContain('\n\nvielen Dank für Ihre Rückmeldung. Termin: https://calendly.com/x\n\nMit freundlichen');
   expect(p.body.startsWith('Sehr geehrter Herr Oral,\n\n')).toBe(true);
-  expect(p.body.endsWith('Mit freundlichen Grüßen\n\nAnna Berger\nBusiness Development\nNexsale GmbH\nTel. +49 30 1234567 · nexsale.de')).toBe(true);
+  expect(p.body.endsWith('Mit freundlichen Grüßen\n\nAnna Berger\nBusiness Development\nSales Lead Engine\nTel. +49 30 1234567 · sales-lead-engine.example')).toBe(true);
   // without frame option (old callers) nothing changes
   const raw = { body: 'Text' };
   expect(VA.prepareByPrompt('interested_reply', raw, {}, V)).toBe(raw);

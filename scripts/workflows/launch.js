@@ -2,7 +2,7 @@
 const { Workflow, CFG } = require('../n8n_builder');
 
 function campaignLaunch() {
-  const w = new Workflow('05_campaign_launch', 'Nexsale 05 – Campaign launch (pre-launch checks)', { description: 'Status Launch → 5 checks → Live (or back to Ready with the reasons in Slack).' });
+  const w = new Workflow('05_campaign_launch', 'Sales Lead Engine 05 – Campaign launch (pre-launch checks)', { description: 'Status Launch → 5 checks → Live (or back to Ready with the reasons in Slack).' });
   w.webhook('Launch webhook', 'campaign-launch');
   w.at(0, 1);
   w.schedule('Every 5 minutes', { field: 'minutes', minutesInterval: 5 });
@@ -81,7 +81,7 @@ return [{ json: { records: [{ id: r.campaign.id, fields: { status: 'Ready', laun
 }
 
 function sending() {
-  const w = new Workflow('06_sending', 'Nexsale 06 – Sending and follow-ups', { description: 'Mon–Fri 08:00–17:00 every 15 min (DEMO_MODE: every minute, days = minutes). One email at a time, guarded.' });
+  const w = new Workflow('06_sending', 'Sales Lead Engine 06 – Sending and follow-ups', { description: 'Mon–Fri 08:00–17:00 every 15 min (DEMO_MODE: every minute, days = minutes). One email at a time, guarded.' });
   w.schedule('Every 15 min (business hours)', { field: 'cronExpression', expression: '*/15 8-16 * * 1-5' });
   w.at(0, 1);
   w.schedule('Every minute (demo mode)', { field: 'cronExpression', expression: '* * * * *' });

@@ -1,5 +1,5 @@
 /**
- * brief.js – the meeting brief the client gets when a meeting is booked (Nexsale's "Goldstandard": the client only talks
+ * brief.js – the meeting brief the client gets when a meeting is booked (Sales Lead Engine's "Goldstandard": the client only talks
  * to prospects with real need, and knows who, what and why before the call). The AI writes the content from data we have;
  * this module builds its input and formats the result. Without a valid AI answer a factual brief is built from the data.
  */

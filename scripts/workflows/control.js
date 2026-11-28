@@ -2,7 +2,7 @@
 const { Workflow, CFG } = require('../n8n_builder');
 
 function controlCenter() {
-  const w = new Workflow('16_control_center', 'Nexsale 16 – Control Center', { description: 'GET /webhook/app (pages) and POST /webhook/app-action (actions), HTTP Basic login (CONTROL_USER / CONTROL_PASSWORD). Clients, campaigns (create, launch, pause/resume/stop), leads (exclude, rewrite), replies (approve/edit/reject, sort), meetings, tasks, system. Actions that Slack also offers run through 11_slack_actions (control-action), so both behave identically. Local only: the tunnel lets only Slack clicks through.' });
+  const w = new Workflow('16_control_center', 'Sales Lead Engine 16 – Control Center', { description: 'GET /webhook/app (pages) and POST /webhook/app-action (actions), HTTP Basic login (CONTROL_USER / CONTROL_PASSWORD). Clients, campaigns (create, launch, pause/resume/stop), leads (exclude, rewrite), replies (approve/edit/reject, sort), meetings, tasks, system. Actions that Slack also offers run through 11_slack_actions (control-action), so both behave identically. Local only: the tunnel lets only Slack clicks through.' });
   w.webhook('Page request', 'app', { method: 'GET', responseMode: 'responseNode' });
   w.at(0, 1);
   w.webhook('Action request', 'app-action', { responseMode: 'responseNode' });
@@ -17,7 +17,7 @@ return [{ json: { ok: auth.ok, reason: auth.reason, user: auth.user, isAction, q
   w.at(3, 2);
   w.add('Ask for login', 'n8n-nodes-base.respondToWebhook', 1.1, {
     respondWith: 'text', responseBody: "={{ 'Login erforderlich: ' + $json.reason }}",
-    options: { responseCode: 401, responseHeaders: { entries: [{ name: 'WWW-Authenticate', value: 'Basic realm="Nexsale Control Center", charset="UTF-8"' }, { name: 'Content-Type', value: 'text/plain; charset=utf-8' }] } },
+    options: { responseCode: 401, responseHeaders: { entries: [{ name: 'WWW-Authenticate', value: 'Basic realm="Sales Lead Engine Control Center", charset="UTF-8"' }, { name: 'Content-Type', value: 'text/plain; charset=utf-8' }] } },
   });
   w.at(3, 0);
   w.config('Config');

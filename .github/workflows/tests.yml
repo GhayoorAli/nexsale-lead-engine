@@ -60,7 +60,7 @@ jobs:
           python-version: "3.11"
       - run: pip install requests python-dotenv pytest
       - run: python tests/mock_server/server.py &
-      - run: docker compose -p nexsale-test -f docker-compose.yml -f docker-compose.test.yml up -d
+      - run: docker compose -p sales-lead-engine-test -f docker-compose.yml -f docker-compose.test.yml up -d
       - run: |
           for i in $(seq 1 60); do curl -sf localhost:5679/healthz && break; sleep 2; done
           python tests/n8n_bootstrap.py

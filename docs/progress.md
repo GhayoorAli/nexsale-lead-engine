@@ -1,12 +1,12 @@
 # Progress log
 
-Build of the Nexsale Lead Engine, following "Build order and tests" in PLAN.md.
+Build of the Sales Lead Engine, following "Build order and tests" in PLAN.md.
 Test stack used throughout: n8n 1.123.5 + Postgres in Docker (`docker-compose.test.yml`, port 5679) with
 `MOCK_EXTERNAL=true`; every external API is served by `tests/mock_server/server.py` (port 8787).
 
 ## How to resume
 1. `python tests/mock_server/server.py &` (from `.venv`)
-2. `docker compose -p nexsale-test -f docker-compose.yml -f docker-compose.test.yml up -d`
+2. `docker compose -p sales-lead-engine-test -f docker-compose.yml -f docker-compose.test.yml up -d`
 3. `python tests/n8n_bootstrap.py && npm run build:workflows && python setup/deploy_workflows.py --test-stack`
 4. `python tests/workflows/run_module.py all`
 
@@ -107,18 +107,18 @@ Live tests are blocked on accounts and keys (docs/blockers.md).
   S3 (10 or empty → exactly 1 request). Fake Google now serves pages 2–3.
 
 ## 2026-11-15 – Complete feature set for "everything automated, top quality"
-- Client campaign mode (Nexsale + Real Service as clients), industry-neutral prompts, Nexsale's own email rules.
+- Client campaign mode (Sales Lead Engine + Real Service as clients), industry-neutral prompts, Sales Lead Engine's own email rules.
 - Decision-maker from team/contact pages, offer-relevant triggers, better email discovery (mailto, contact page, homepage,
   company free-mail), company names never as persons.
 - Replies: Question (approved answer) and Referral (intro email or task); qualifying questions; AI meeting brief.
 - Live dashboard per client; data-protection one-pager.
-- Live checks: Hausverwaltungen Berlin for Real Service (7/10 approved, client's sender and offer); Nexsale outreach in
+- Live checks: Hausverwaltungen Berlin for Real Service (7/10 approved, client's sender and offer); Sales Lead Engine outreach in
   Leipzig, Dresden, Chemnitz used to find and fix extraction gaps (remaining rejections verified as correct by hand).
 
 ## 2026-11-15 – Handover guide and final test run
 - `docs/HANDOVER.md`: complete guide (installation with checks, clients, first check, daily use, automation, where to
   see what, safety/go-live, testing, developer guide, troubleshooting, reference). Verified against the code; fixed on
-  the way: seed script could duplicate the Nexsale client; the first check now uses enough leads for the launch minimum.
+  the way: seed script could duplicate the Sales Lead Engine client; the first check now uses enough leads for the launch minimum.
 - Full run on the latest version: unit 394/394 (+1 dashboard money test), pytest 14/14, workflow 19/19, integration /
   failure / safety 16/16, end-to-end 2/2 with 3 clicks. One flaky integration case (I6, 1 failure in 4 runs) traced to
   the test's quiet-period wait returning between two Module 4 runs; the test now waits explicitly for "Campaign ready".

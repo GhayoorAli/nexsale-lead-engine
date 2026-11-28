@@ -1,15 +1,15 @@
-# Nexsale Lead Engine
+# Sales Lead Engine
 
 An automated B2B outbound pipeline in **n8n**: a target customer profile goes in, and scraped leads, AI-written German
 email sequences, sorted replies, booked meetings and a client dashboard come out. One person launches a campaign in
 **three clicks**; a person is asked again only when the AI is unsure about a reply.
 
-Built as a demo for the interview at Nexsale GmbH (Working Student IT Automation & Software Development).
+Built as a demo project for a job interview (Working Student IT Automation & Software Development).
 **Test mode is on by default**: no email can reach a real company (everything goes to the test inbox with `[TEST]`).
 
-Two kinds of campaigns, chosen by the form's **Client** field (empty = Nexsale itself):
-- **Nexsale's own outreach**: Nexsale writes to companies it wants as clients (signed by David Gretschmann).
-- **Client campaigns**: Nexsale writes **in the client's name** to the client's customers, e.g. Real Service (cleaning) →
+Two kinds of campaigns, chosen by the form's **Client** field (empty = Sales Lead Engine itself):
+- **Sales Lead Engine's own outreach**: Sales Lead Engine writes to companies it wants as clients (signed by David Gretschmann).
+- **Client campaigns**: Sales Lead Engine writes **in the client's name** to the client's customers, e.g. Real Service (cleaning) →
   Hausverwaltungen, hotels, clinics. Sender, offer, signature, footer, booking link and qualifying questions come from the
   client record in Airtable.
 
@@ -24,7 +24,7 @@ Two kinds of campaigns, chosen by the form's **Client** field (empty = Nexsale i
 | | What happens |
 |---|---|
 | **Click 1** | Fill in the campaign form (`http://localhost:5678/form/campaign-setup`): name, client, industry, city, size, target role, max leads → lands on a **live status page** |
-| auto (≈1–4 min) | Google Places (paged only as far as Max leads needs) → Impressum, team/contact and jobs pages → the **right decision-maker** for the target role, every published email, a **trigger** that fits the offer → MX check → score → AI summary → 4-email German sequence in the client's name → code checks (Nexsale's rules: < 90 / ≤ 50 words, ≤ 5-word subject, one question, no filler) + evidence-based AI quality check (80+, rewrite once) |
+| auto (≈1–4 min) | Google Places (paged only as far as Max leads needs) → Impressum, team/contact and jobs pages → the **right decision-maker** for the target role, every published email, a **trigger** that fits the offer → MX check → score → AI summary → 4-email German sequence in the client's name → code checks (Sales Lead Engine's rules: < 90 / ≤ 50 words, ≤ 5-word subject, one question, no filler) + evidence-based AI quality check (80+, rewrite once) |
 | **Click 2** | Open the "Campaign ready" message in Slack: lead count, average score, 3 sample sequences, link to the full list |
 | **Click 3** | "Approve and launch": 5 pre-launch checks → Live → emails go out on day 0/3/7/14 (minutes in DEMO_MODE) |
 | auto | Reply sorting (rules + AI): **interested** → automatic answer with the client's booking link and qualifying questions (≥ 85 % sure); **question** → drafted answer, one-click approval in Slack; **referral** → intro email to the named colleague; STOP → Blocklist; later / out of office handled. Booking → **AI meeting brief** in Slack and HubSpot. A later "no" closes the HubSpot deal. Live **dashboard** per client: guarantee (20 positive replies, 4–5 meetings) with pace, funnel, cost per meeting, A/B subject test. |
@@ -98,7 +98,7 @@ Test stack (real n8n, every external API mocked):
 
 ```bash
 python tests/mock_server/server.py &
-docker compose -p nexsale-test -f docker-compose.yml -f docker-compose.test.yml up -d
+docker compose -p sales-lead-engine-test -f docker-compose.yml -f docker-compose.test.yml up -d
 python tests/n8n_bootstrap.py && python setup/deploy_workflows.py --test-stack
 ```
 

@@ -324,7 +324,7 @@ return [{ json: { ok: auth.ok, reason: auth.reason, user: auth.user } }];`);
     this.ifTrue('Logged in?', '$json.ok');
     this.add('Ask for login', 'n8n-nodes-base.respondToWebhook', 1.1, {
       respondWith: 'text', responseBody: "={{ 'Login erforderlich: ' + $json.reason }}",
-      options: { responseCode: 401, responseHeaders: { entries: [{ name: 'WWW-Authenticate', value: 'Basic realm="Nexsale Control Center", charset="UTF-8"' }, { name: 'Content-Type', value: 'text/plain; charset=utf-8' }] } },
+      options: { responseCode: 401, responseHeaders: { entries: [{ name: 'WWW-Authenticate', value: 'Basic realm="Sales Lead Engine Control Center", charset="UTF-8"' }, { name: 'Content-Type', value: 'text/plain; charset=utf-8' }] } },
     });
     this.connect('Logged in?', 'Ask for login', 1);
   }
@@ -362,7 +362,7 @@ return [{ json: { ok: auth.ok, reason: auth.reason, user: auth.user } }];`);
       connections: this.connections,
       settings,
       staticData: null,
-      meta: { templateCredsSetupCompleted: false, nexsaleFile: this.file, description: this.description },
+      meta: { templateCredsSetupCompleted: false, leadEngineFile: this.file, description: this.description },
       pinData: {},
       tags: [],
     };

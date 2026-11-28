@@ -1,4 +1,4 @@
-"""Airtable schema for the base "Nexsale Lead Engine" (9 tables, PLAN.md "Architecture and data model").
+"""Airtable schema for the base "Sales Lead Engine" (9 tables, PLAN.md "Architecture and data model").
 
 Field types follow the Airtable Meta API. The first field of each table is its primary field.
 Notes:

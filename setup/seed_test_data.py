@@ -18,19 +18,19 @@ from dotenv import load_dotenv
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FIX = ROOT / "tests" / "fixtures"
 
-# Nexsale itself is the default client (its own outreach, signed by the managing director, real public Impressum);
+# Sales Lead Engine itself is the default client (its own outreach, signed by the managing director);
 # Real Service GmbH is a client campaign example (sender and offer are DEMO placeholders – replace with the client's data).
-NEXSALE = {
-    "name": "Nexsale GmbH", "industry": "B2B-Neukundengewinnung", "calendly_link": "https://calendly.com/nexsale/15min", "is_default": True,
-    "sender_name": "David Gretschmann", "sender_title": "Geschäftsführer", "sender_company": "Nexsale GmbH", "sender_website": "https://www.nexsale-consulting.de",
-    "sender_company_footer": "Nexsale GmbH · Anklamer Str. 31, 10115 Berlin · Geschäftsführer: David Gretschmann · Amtsgericht Charlottenburg, HRB 288079",
+DEFAULT_CLIENT = {
+    "name": "Sales Lead Engine", "industry": "B2B-Neukundengewinnung", "calendly_link": "https://calendly.com/sales-lead-engine/15min", "is_default": True,
+    "sender_name": "David Gretschmann", "sender_title": "Geschäftsführer", "sender_company": "Sales Lead Engine", "sender_website": "",
+    "sender_company_footer": "Sales Lead Engine · Anklamer Str. 31, 10115 Berlin · Geschäftsführer: David Gretschmann · Amtsgericht Charlottenburg, HRB 288079",
     "offer": "Wir gewinnen für B2B-Unternehmen planbar Neukunden: Wir identifizieren die Wunschkunden, sprechen die Entscheider persönlich per E-Mail an, "
              "qualifizieren die Antworten vor und legen nur Termine mit echtem Bedarf in den Kalender – ohne Cold Calling.",
     "qualifying_questions": "Welche Kundengruppen möchten Sie gewinnen, und wie gewinnen Sie Neukunden heute?",
     "target_positive_replies": 20, "target_meetings": 4, "slack_channel": "#leads", "service_area": "bundesweit",
 }
 CLIENT = {
-    "name": "Real Service GmbH", "industry": "Gebäudereinigung", "calendly_link": "https://calendly.com/nexsale-demo/15min", "is_default": False,
+    "name": "Real Service GmbH", "industry": "Gebäudereinigung", "calendly_link": "https://calendly.com/sales-lead-engine-demo/15min", "is_default": False,
     "sender_name": "Laura Schmidt", "sender_title": "Vertrieb", "sender_company": "Real Service GmbH", "sender_company_footer": "Real Service GmbH · Gebäudereinigung · Berlin",
     "offer": "Wir übernehmen die regelmäßige Unterhaltsreinigung von Wohnanlagen, Treppenhäusern, Büros und Praxen in Berlin – mit festen Teams, "
              "festen Zeiten und dokumentierter Qualitätskontrolle.",
@@ -75,8 +75,8 @@ class Base:
 def seed(base, n8n_url, replies=True, leads=True, log=print):
     clients = base.list("Clients")
     names = {c["fields"].get("name") for c in clients}
-    if NEXSALE["name"] not in names:  # each client is created once, whatever already exists
-        base.create("Clients", [NEXSALE])
+    if DEFAULT_CLIENT["name"] not in names:  # each client is created once, whatever already exists
+        base.create("Clients", [DEFAULT_CLIENT])
     client = next((c for c in clients if c["fields"].get("name") == CLIENT["name"]), None) or base.create("Clients", [CLIENT])[0]
     result = {"client": client["id"], "leads": [], "emails": [], "replies": []}
     if leads:

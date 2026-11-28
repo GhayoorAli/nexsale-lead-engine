@@ -82,8 +82,8 @@ describe('campaign fit: client area and competitors (live: Real Service, Berlin 
     expect(F.campaignFit({ city: 'München', industry: 'Steuerberater' }, { name: 'X', service_area: 'Munich' })).toEqual([]);
     expect(F.campaignFit({ city: 'Frankfurt am Main', industry: 'Hotel' }, { name: 'X', service_area: 'Frankfurt' })).toEqual([]);
   });
-  test('no area or "bundesweit" = everywhere (Nexsale works nationwide)', () => {
-    expect(F.campaignFit({ city: 'Leipzig', industry: 'Hotel' }, { name: 'Nexsale GmbH' })).toEqual([]);
+  test('no area or "bundesweit" = everywhere (Sales Lead Engine works nationwide)', () => {
+    expect(F.campaignFit({ city: 'Leipzig', industry: 'Hotel' }, { name: 'Sales Lead Engine' })).toEqual([]);
     expect(F.campaignFit({ city: 'Leipzig', industry: 'Hotel' }, { name: 'N', service_area: 'bundesweit' })).toEqual([]);
   });
   test('the client\'s own industry → competitor warning', () => {

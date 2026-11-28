@@ -1,6 +1,6 @@
 # Test report
 
-Generated 2026-11-15 23:49 (Europe/Berlin). All runs in test mode: max 10 companies, no email to a real company.
+Generated 2026-11-28 14:29 (Europe/Berlin). All runs in test mode: max 10 companies, no email to a real company.
 
 Mode: **mock services** (`MOCK_EXTERNAL=true`, real n8n 1.123.5 in Docker, external APIs from `tests/mock_server`). Live runs against the real services need the steps in `docs/blockers.md`.
 
@@ -22,26 +22,26 @@ Mode: **mock services** (`MOCK_EXTERNAL=true`, real n8n 1.123.5 in Docker, exter
 | Module | Checks | Result | Seconds |
 | --- | --- | --- | --- |
 | --help (crashed) | 0/1 | Fail | 0.0 |
-| 00 error handler / Google 500 → 3 retries → Slack | 6/6 | Pass | 14.0 |
-| 01 campaign setup form | 13/13 | Pass | 24.3 |
-| 02 lead sourcing | 29/29 | Pass | 55.4 |
-| 03 enrichment | 24/24 | Pass | 74.1 |
-| 04 AI emails + Campaign ready | 25/25 | Pass | 22.0 |
-| 05 campaign launch | 9/9 | Pass | 16.2 |
-| 06 sending and follow-ups | 14/14 | Pass | 32.9 |
-| 07 reply sorting (all fixtures) | 85/85 | Pass | 81.9 |
-| 07b Calendly | 9/9 | Pass | 15.3 |
+| 00 error handler / Google 500 → 3 retries → Slack | 6/6 | Pass | 13.5 |
+| 01 campaign setup form | 13/13 | Pass | 23.0 |
+| 02 lead sourcing | 29/29 | Pass | 34.6 |
+| 03 enrichment | 24/24 | Pass | 54.9 |
+| 04 AI emails + Campaign ready | 25/25 | Pass | 22.2 |
+| 05 campaign launch | 9/9 | Pass | 16.5 |
+| 06 sending and follow-ups | 14/14 | Pass | 67.7 |
+| 07 reply sorting (all fixtures) | 85/85 | Pass | 82.2 |
+| 07b Calendly | 9/9 | Pass | 15.2 |
 | 07c reminders | 4/4 | Pass | 3.8 |
-| 07d Calendly poll (free plan) | 6/6 | Pass | 19.7 |
-| 07 newsletter / notification without a lead → stored, no Slack noise | 4/4 | Pass | 3.9 |
-| 07 lead says no after showing interest → meeting cancelled, HubSpot deal Closed lost | 24/24 | Pass | 27.5 |
+| 07d Calendly poll (free plan) | 6/6 | Pass | 54.0 |
+| 07 newsletter / notification without a lead → stored, no Slack noise | 4/4 | Pass | 3.8 |
+| 07 lead says no after showing interest → meeting cancelled, HubSpot deal Closed lost | 24/24 | Pass | 27.8 |
 | 08 reporting | 8/8 | Pass | 3.4 |
 | 08b live dashboard | 8/8 | Pass | 0.2 |
 | 09 inbound lead | 9/9 | Pass | 7.6 |
-| 10 CRM sync | 33/33 | Pass | 107.3 |
-| 11 Slack buttons | 10/10 | Pass | 66.1 |
+| 10 CRM sync | 33/33 | Pass | 72.4 |
+| 11 Slack buttons | 10/10 | Pass | 65.8 |
 | 12 GDPR delete | 5/5 | Pass | 4.1 |
-| 16 Control Center: login, clients, campaign create/launch/pause, leads, replies | 35/35 | Pass | 95.8 |
+| 16 Control Center: login, clients, campaign create/launch/pause, leads, replies | 35/35 | Pass | 70.7 |
 
 ## Level 3 – integration
 
@@ -76,8 +76,8 @@ Mode: **mock services** (`MOCK_EXTERNAL=true`, real n8n 1.123.5 in Docker, exter
 
 ## Level 4 – end-to-end (mock services)
 
-- Run 1: Pass – clicks 3, form → 'Campaign ready' 9.7 s, whole flow 42.8 s
-- Run 2: Pass – clicks 3, form → 'Campaign ready' 10.2 s, whole flow 76.5 s
+- Run 1: Pass – clicks 3, form → 'Campaign ready' 19.8 s, whole flow 53.5 s
+- Run 2: Pass – clicks 3, form → 'Campaign ready' 10.5 s, whole flow 43.3 s
 
 ## Live run on the real services (test mode)
 

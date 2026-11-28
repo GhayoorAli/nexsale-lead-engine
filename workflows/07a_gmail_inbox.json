@@ -1,6 +1,6 @@
 {
   "id": "NxsWf07aGmailInb",
-  "name": "Nexsale 07a – Gmail inbox (reply trigger)",
+  "name": "Sales Lead Engine 07a – Gmail inbox (reply trigger)",
   "active": false,
   "versionId": "1631eb1a-dc95-46a7-8633-c85723e3ef1b",
   "nodes": [
@@ -141,7 +141,7 @@
   "staticData": null,
   "meta": {
     "templateCredsSetupCompleted": false,
-    "nexsaleFile": "07a_gmail_inbox",
+    "leadEngineFile": "07a_gmail_inbox",
     "description": "Polls the sender inbox every minute and hands each new mail to 07_replies. Needs the Gmail OAuth credential."
   },
   "pinData": {},

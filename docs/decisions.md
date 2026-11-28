@@ -183,10 +183,10 @@ Choices that PLAN.md / CLAUDE.md left open, or where the plan had to be adapted.
     (b) 14_ai_call's single retry now includes the model's previous answer and asks it to fix only the named problems.
     Live (25-lead Hamburg run): 6 of 7 "Needs review" leads were rule failures after a from-scratch retry; with the
     targeted retry all 7 pass the rules and 5 of 7 pass overall (the other 2 fail on quality, correctly held back).
-45. **Client campaign mode: Nexsale is a client like any other.** Nexsale's job description says automation "for our own
+45. **Client campaign mode: Sales Lead Engine is a client like any other.** Sales Lead Engine's job description says automation "for our own
     company and for our customers"; its website shows the core business is outreach in the client's name to the client's
     customers (Real Service → Hausverwaltungen, hotels, clinics). The campaign's client decides sender, offer, signature,
-    footer, booking link and qualifying questions (`Clients` table); an empty form field = the default client (Nexsale,
+    footer, booking link and qualifying questions (`Clients` table); an empty form field = the default client (Sales Lead Engine,
     signed by David Gretschmann with the real public Impressum, user's decision). The email prompt and the quality check are
     industry-neutral and sell only the client's offer; the campaign's own industry and city never count as a "specific"
     opening detail. Live: "Hausverwaltungen Berlin" for Real Service, 7/10 approved, emails in Real Service's name.
@@ -197,15 +197,15 @@ Choices that PLAN.md / CLAUDE.md left open, or where the plan had to be adapted.
     cleaning trigger). Emails: also from mailto: links, the contact page and the homepage; a small firm's free-mail address
     counts when it clearly belongs to the company or owner (live: glanzmarvinreinigung@gmail.com); template/tracking
     addresses never (business@gmx.de, name@beispiel.de, sentry.io); company names are never taken as a person.
-47. **Nexsale's own email rules, enforced in code:** first email < 90 words in at least 2 paragraphs (if 40+ words),
+47. **Sales Lead Engine's own email rules, enforced in code:** first email < 90 words in at least 2 paragraphs (if 40+ words),
     follow-ups ≤ 50 words (prompt aims for 45), subject of email 1 and its A/B alternative ≤ 5 words, no filler, last paragraph
-    asks one question. Source: Nexsale's blog (cold-email prompts, follow-up sequences).
+    asks one question. Source: Sales Lead Engine's blog (cold-email prompts, follow-up sequences).
 48. **Questions and referrals in replies.** New categories: "Question" (price, process, info) → the AI drafts an honest
     answer from the client's offer (never invents prices) with the booking link and the client's qualifying questions; a person
     approves it in Slack (one click). "Referral" with an address in the reply on the company's domain → an intro email to the
     named person through the guard, a new lead and its thread; without a usable address → a task. Positive replies =
     Interested + Question.
-49. **Pre-qualification and meeting brief** (Nexsale's "Goldstandard"): the auto-answer asks the client's qualifying
+49. **Pre-qualification and meeting brief** (Sales Lead Engine's "Goldstandard"): the auto-answer asks the client's qualifying
     questions; Calendly booking-form answers are read; on "Meeting booked" an AI brief (who, what, why now, what to ask) goes to
     Slack, is saved on the lead and is used as the HubSpot note. Factual fallback without AI.
 50. **Live dashboard** (`08b_dashboard`, GET /webhook/dashboard[?client=]): guarantee per client with pace for the day of the
@@ -217,7 +217,7 @@ Choices that PLAN.md / CLAUDE.md left open, or where the plan had to be adapted.
     published email stay "Rejected" with the reason (`no email found in Impressum`, `no Impressum page found`). The free
     extraction already covers Impressum, mailto: links, the contact page, the homepage and a company's own free-mail
     address; the remaining live rejections were checked by hand and publish no usable email. In production, a paid
-    finder or Nexsale's own lead database would be the place to add this.
+    finder or Sales Lead Engine's own lead database would be the place to add this.
 53. **Control Center instead of editing Airtable.** User's decision: one dashboard to control the whole process. Workflow
     `16_control_center` serves a password-protected web app (GET /webhook/app, POST /webhook/app-action; HTTP Basic with
     `CONTROL_USER` / `CONTROL_PASSWORD`, constant-time compare; empty password = locked). Pages and actions are pure,
@@ -237,7 +237,7 @@ Choices that PLAN.md / CLAUDE.md left open, or where the plan had to be adapted.
     browser to the host "webhook" after "Kampagne starten". The workflow test now follows the redirect.
 56. **No visible [TEST]; internal emails only to the sender; professional internal layout** (user's decisions). In
     DEMO_MODE the guard still rewrites every prospect-facing email to `TEST_PROSPECT_EMAIL` and still enforces the allowlist,
-    but marks it with the header `X-Nexsale-Test: true` instead of a subject prefix, so test emails look exactly like real
+    but marks it with the header `X-Sales-Lead-Engine-Test: true` instead of a subject prefix, so test emails look exactly like real
     ones. Internal notifications (`purpose` internal/report: "Kampagne bereit", weekly report) go only to `SENDER_EMAIL`,
     never to the test prospect inbox. "Kampagne bereit" is now German, plain text + HTML (summary, 3 samples with
     paragraphs, button to the campaign in the Control Center). Prospect emails stay plain text (deliverability). Safety tests
@@ -312,3 +312,9 @@ Choices that PLAN.md / CLAUDE.md left open, or where the plan had to be adapted.
     test inbox), 10 emails per minute with 1 s gaps (one run ~45 s, so runs never overlap); real mode unchanged (5 per
     15-min tick, 60–180 s apart, 40 per day, Mon–Fri 08–17). The campaign page shows "Erst-E-Mails x von y", follow-ups,
     today's count vs. the limit, and "Tageslimit erreicht" when sending paused.
+65. **Renamed to "Sales Lead Engine" (2026-11-28, owner's decision).** The old company name is removed from every file:
+    project and workflow names ("Sales Lead Engine 00 – …"), the default client is now just "Sales Lead Engine" (no GmbH),
+    the test header is `X-Sales-Lead-Engine-Test`, the workflow meta key is `leadEngineFile`, the Calendly UTM source is
+    `sales-lead-engine`, test domains are `sales-lead-engine-demo.test` / `sales-lead-engine.example`. The default client
+    has no sender website any more. Live n8n workflows were renamed in place (same IDs, no duplicates). The Docker project and
+    volumes keep the folder name (`nexsale-lead-engine_*`), because renaming them would start n8n with an empty database.

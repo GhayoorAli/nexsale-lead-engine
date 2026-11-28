@@ -1,6 +1,6 @@
 {
   "id": "NxsWf10CrmSync00",
-  "name": "Nexsale 10 – CRM sync (HubSpot)",
+  "name": "Sales Lead Engine 10 – CRM sync (HubSpot)",
   "active": false,
   "versionId": "b512798d-76bf-4530-807a-12ac4f9491df",
   "nodes": [
@@ -1456,7 +1456,7 @@
   "staticData": null,
   "meta": {
     "templateCredsSetupCompleted": false,
-    "nexsaleFile": "10_crm_sync",
+    "leadEngineFile": "10_crm_sync",
     "description": "Leads in Interested / Meeting booked / Meeting held / No-show → one contact, company and deal each. A later Not interested / STOP closes the existing deal (Closed lost). Search first, so re-runs never duplicate."
   },
   "pinData": {},

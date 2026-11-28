@@ -1,10 +1,10 @@
 /** Module 3 – enrichment and scoring. */
 const { Workflow, CFG } = require('../n8n_builder');
 
-const UA = 'Mozilla/5.0 (compatible; NexsaleLeadEngine/1.0; public Impressum lookup)';
+const UA = 'Mozilla/5.0 (compatible; SalesLeadEngine/1.0; public Impressum lookup)';
 
 function enrichment() {
-  const w = new Workflow('03_enrichment', 'Nexsale 03 – Enrichment and scoring', { description: 'Every 5 minutes: up to 20 New leads → Impressum → contact, email, register → MX → score → AI summary.' });
+  const w = new Workflow('03_enrichment', 'Sales Lead Engine 03 – Enrichment and scoring', { description: 'Every 5 minutes: up to 20 New leads → Impressum → contact, email, register → MX → score → AI summary.' });
   w.schedule('Every 5 minutes', { field: 'minutes', minutesInterval: 5 });
   w.at(0, 1);
   w.webhook('Run now', 'enrichment-run');

@@ -1,6 +1,6 @@
 {
   "id": "NxsWf08Reporting",
-  "name": "Nexsale 08 – Dashboard metrics and weekly report",
+  "name": "Sales Lead Engine 08 – Dashboard metrics and weekly report",
   "active": false,
   "versionId": "c48a2fd2-8066-4359-84c6-5e43219d047e",
   "nodes": [
@@ -1172,7 +1172,7 @@
   "staticData": null,
   "meta": {
     "templateCredsSetupCompleted": false,
-    "nexsaleFile": "08_reporting",
+    "leadEngineFile": "08_reporting",
     "description": "Writes funnel, rates, costs and guarantee progress onto Campaigns/Clients (Airtable Interface reads them). Monday 08:00: AI summary to Slack + email."
   },
   "pinData": {},

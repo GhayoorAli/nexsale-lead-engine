@@ -1,7 +1,7 @@
 /**
  * contacts.js – Module 3: the right decision-maker and a concrete trigger from the company's own public pages.
  *
- * Nexsale's own advice: write to the person who decides (Hausverwaltung → Objektbetreuung, Hotel → Hausdame, Praxis →
+ * Sales Lead Engine's own advice: write to the person who decides (Hausverwaltung → Objektbetreuung, Hotel → Hausdame, Praxis →
  * Praxisleitung) and use a concrete trigger per recipient. The AI lists people and a trigger from the homepage, the
  * team/contact page and the jobs page; this module only ACCEPTS what is verifiably on those pages (no invented names,
  * emails or triggers) and picks the contact whose role matches the campaign's target role. Fallback: the Impressum person.

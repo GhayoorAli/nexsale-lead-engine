@@ -3,7 +3,7 @@ const CC = require('../controlCenter');
 
 const now = '2026-11-15T12:00:00.000Z';
 const data = () => ({
-  clients: [{ id: 'cN', name: 'Nexsale GmbH', is_default: true, sender_name: 'David Gretschmann', offer: 'Neukunden', target_positive_replies: 20, target_meetings: 4 },
+  clients: [{ id: 'cN', name: 'Sales Lead Engine', is_default: true, sender_name: 'David Gretschmann', offer: 'Neukunden', target_positive_replies: 20, target_meetings: 4 },
     { id: 'cR', name: 'Real Service GmbH', sender_name: 'Laura Schmidt', offer: 'Reinigung', target_positive_replies: 20, target_meetings: 4 }],
   campaigns: [{ id: 'k1', name: 'Reinigung Leipzig', client: ['cN'], client_record_id: 'cN', status: 'Ready', industry: 'Reinigungsunternehmen', city: 'Leipzig', created_at: '2026-11-14' },
     { id: 'k2', name: 'HV Berlin <b>', client: ['cR'], client_record_id: 'cR', status: 'Live', industry: 'Hausverwaltung', city: 'Berlin', created_at: '2026-11-15' }],
@@ -43,7 +43,7 @@ describe('pages', () => {
     expect(h).toMatch(/1 Termin\(e\): stattgefunden oder No-show\?/);
     expect(h).toMatch(/1 offene Aufgabe/);
     expect(h).toMatch(/Testmodus: alle E-Mails nur an die Test-Inbox/);
-    expect(h).toMatch(/Nexsale GmbH<\/b><div class="muted">Garantie/);
+    expect(h).toMatch(/Sales Lead Engine<\/b><div class="muted">Garantie/);
   });
   test('campaigns: buttons follow the status', () => {
     const h = render('campaigns');
@@ -92,7 +92,7 @@ describe('pages', () => {
     expect(CC.cancellable({ status: 'Booked', start_time: '2026-11-15T09:00:00Z' }, now)).toBe(false);
   });
   test('clients list and edit form; new client form', () => {
-    expect(render('clients')).toMatch(/Nexsale GmbH<\/b><\/a> <span class="badge info">Standard/);
+    expect(render('clients')).toMatch(/Sales Lead Engine<\/b><\/a> <span class="badge info">Standard/);
     const f = render('client', { id: 'cR' });
     expect(f).toMatch(/name="offer" required>Reinigung<\/textarea>/);
     expect(render('client', { id: 'new' })).toMatch(/Neuer Client/);
@@ -100,7 +100,7 @@ describe('pages', () => {
   });
   test('new campaign: client dropdown with the default preselected', () => {
     const h = render('new-campaign');
-    expect(h).toMatch(/<option value="Nexsale GmbH" selected>Nexsale GmbH \(Standard\)<\/option>/);
+    expect(h).toMatch(/<option value="Sales Lead Engine" selected>Sales Lead Engine \(Standard\)<\/option>/);
     expect(h).toMatch(/<option value="Real Service GmbH">/);
   });
   test('system: safety flags, tasks, errors; unknown page falls back to overview', () => {
@@ -126,7 +126,7 @@ describe('actions', () => {
     expect(p.ops[0]).toMatchObject({ kind: 'airtable', method: 'POST', table: 'Clients' });
     expect(p.ops[0].body.records[0].fields).toMatchObject({ name: 'Müller GmbH', target_positive_replies: 20, is_default: false, sender_phone: null });
     expect(plan(Object.assign({}, base, { offer: '' })).error).toMatch(/Bitte ausfüllen: Angebot/);
-    expect(plan(Object.assign({}, base, { name: 'nexsale gmbh' })).error).toMatch(/schon einen Client/);
+    expect(plan(Object.assign({}, base, { name: 'sales lead engine' })).error).toMatch(/schon einen Client/);
     expect(plan(Object.assign({}, base, { target_meetings: '2.5' })).error).toMatch(/ganze Zahlen/);
     expect(plan(Object.assign({}, base, { calendly_link: 'calendly.com/x' })).error).toMatch(/https:\/\//);
     const d = plan(Object.assign({}, base, { id: 'cR', is_default: '1', name: 'Real Service GmbH' }));

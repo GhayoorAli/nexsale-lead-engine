@@ -1,6 +1,6 @@
 {
   "id": "NxsWf12DeleteLd0",
-  "name": "Nexsale 12 – GDPR delete lead",
+  "name": "Sales Lead Engine 12 – GDPR delete lead",
   "active": false,
   "versionId": "db00668b-2bdf-4c92-81ec-7f11b9b55dae",
   "nodes": [
@@ -953,7 +953,7 @@
   "staticData": null,
   "meta": {
     "templateCredsSetupCompleted": false,
-    "nexsaleFile": "12_delete_lead",
+    "leadEngineFile": "12_delete_lead",
     "description": "Webhook with an email: deletes the lead with its emails, replies, meetings, tasks and logs; keeps only a Blocklist entry."
   },
   "pinData": {},

@@ -1,12 +1,12 @@
-# Nexsale Lead Engine – Build Plan
+# Sales Lead Engine – Build Plan
 
 Nov 14, 2026 · @Ghayoor Ali
 
 ## Overview
 
-Build a working demo of an automated B2B outbound pipeline in n8n. It takes a target customer profile and turns it into scraped leads, AI-written emails, sorted replies, booked meetings and a client dashboard. The demo is for an interview at Nexsale GmbH for the role "Working Student IT Automation & Software Development".
+Build a working demo of an automated B2B outbound pipeline in n8n. It takes a target customer profile and turns it into scraped leads, AI-written emails, sorted replies, booked meetings and a client dashboard. The demo is for a job interview for the role "Working Student IT Automation & Software Development".
 
-**What Nexsale does.** Nexsale is a B2B outbound agency for the DACH region. It sources leads, runs personalised email campaigns, pre-qualifies replies and books first meetings for its clients. It guarantees 20+ positive replies and 4–5 qualified meetings per month. Its website says lead sourcing is done manually and replies are checked by people, so those are the two bottlenecks this project automates.
+**What Sales Lead Engine does.** Sales Lead Engine is a B2B outbound agency for the DACH region. It sources leads, runs personalised email campaigns, pre-qualifies replies and books first meetings for its clients. It guarantees 20+ positive replies and 4–5 qualified meetings per month. Its website says lead sourcing is done manually and replies are checked by people, so those are the two bottlenecks this project automates.
 
 **What the job description asks for, and where this project covers it:**
 
@@ -20,13 +20,13 @@ Build a working demo of an automated B2B outbound pipeline in n8n. It takes a ta
 | AI applications, scraping tools, data protection | Modules 2–4 and 7, GDPR rules in Cross-cutting |
 | Analyse processes and automate recurring tasks | Replaces their manual sourcing and reply checking |
 
-**Scope.** One end-to-end campaign with real public data (for example cleaning companies in Berlin, one of Nexsale's industry pages). Emails go only to the builder's own test inboxes, never to real companies.
+**Scope.** One end-to-end campaign with real public data (for example cleaning companies in Berlin, one of Sales Lead Engine's industry pages). Emails go only to the builder's own test inboxes, never to real companies.
 
 **Out of scope.** Real cold sending, paid data providers, LinkedIn automation, a custom frontend.
 
 ## Three clicks to launch
 
-Nexsale asked for a system where one person launches a campaign in 2–3 clicks and everything else runs on its own. A person decides only at launch and when the AI is unsure about a reply.
+Sales Lead Engine asked for a system where one person launches a campaign in 2–3 clicks and everything else runs on its own. A person decides only at launch and when the AI is unsure about a reply.
 
 1. **Click 1 – Start:** fill in the campaign form (client, industry, city, target role) and submit.
 2. **Automatic, no clicks (about 5–15 minutes):** sourcing → enrichment → scoring → AI email sequences → AI quality check on every sequence.
@@ -49,21 +49,21 @@ In test mode, real company data and email addresses are still found and stored, 
 
 ## Tech stack
 
-Every tool below has a free tier or trial that's enough for the demo. Each one is named in the JD or on Nexsale's website.
+Every tool below has a free tier or trial that's enough for the demo. Each one is named in the JD or on Sales Lead Engine's website.
 
 | Layer | Tool | Why this tool |
 | --- | --- | --- |
 | Workflow engine | n8n, self-hosted with Docker (n8n Cloud trial as backup) | Named first in the JD; workflows export as JSON for Git |
 | Public URL for webhooks | Cloudflare Tunnel (free) or ngrok | Calendly and other webhooks can't reach n8n on localhost |
 | Database and approval UI | Airtable, on the 14-day Team trial | Named in the JD; doubles as the approval UI and dashboard |
-| CRM sync | HubSpot free CRM (private app token) | In Nexsale's logo strip; JD asks to connect CRM systems |
-| Company search | Google Places API (New), Text Search, called from an n8n HTTP Request node; OpenStreetMap Overpass as an optional free second source | "Google Maps API" and OpenStreetMap are both listed as sources on Nexsale's site; an official API is easy to defend on data protection |
-| Hiring signal (optional) | Apify Indeed scraper | Indeed Jobs is listed as a Nexsale data source |
+| CRM sync | HubSpot free CRM (private app token) | In Sales Lead Engine's logo strip; JD asks to connect CRM systems |
+| Company search | Google Places API (New), Text Search, called from an n8n HTTP Request node; OpenStreetMap Overpass as an optional free second source | "Google Maps API" and OpenStreetMap are both listed as sources on Sales Lead Engine's site; an official API is easy to defend on data protection |
+| Hiring signal (optional) | Apify Indeed scraper | Indeed Jobs is listed as a Sales Lead Engine data source |
 | AI | OpenAI API (gpt-4o-mini) or Anthropic API (Claude), set in one config value | JD asks for AI applications; a cheap model is fine for drafts and sorting |
 | Email for the demo | Gmail (2 accounts: sender and test prospect) via n8n Gmail node | Safe stand-in for Instantly or a similar sending tool |
-| Inbound sources | n8n webhook test form standing in for the Web3Forms quiz and Meta Lead Ads | Nexsale's site collects leads with a quiz and Meta ads |
-| Notifications and approvals | Slack app with interactive buttons (free workspace, channel #leads) | In Nexsale's logo strip; approve without leaving Slack |
-| Booking | Calendly (one 15-minute event); Cal.com as fallback | Nexsale books every call through Calendly |
+| Inbound sources | n8n webhook test form standing in for the Web3Forms quiz and Meta Lead Ads | Sales Lead Engine's site collects leads with a quiz and Meta ads |
+| Notifications and approvals | Slack app with interactive buttons (free workspace, channel #leads) | In Sales Lead Engine's logo strip; approve without leaving Slack |
+| Booking | Calendly (one 15-minute event); Cal.com as fallback | Sales Lead Engine books every call through Calendly |
 | Dashboard | Airtable Interface; Looker Studio as an option | JD asks for dashboards |
 | Custom code | JavaScript in n8n Code nodes; Python 3.11 for setup and test scripts | JD names Python and JavaScript |
 | Version control | GitHub repo with exported workflow JSON | Shows clean, reviewable work |
@@ -76,7 +76,7 @@ Every tool below has a free tier or trial that's enough for the demo. Each one i
 
 * **Google Places API:** phone, website and rating are in the Enterprise tier: 1,000 free requests a month, then $35 per 1,000. One request returns up to 20 companies, so 100 leads take about 5–15 requests. A Google Cloud billing account with a card is required even inside the free amount: set a €5 budget alert and a quota of 200 requests a day so nothing is ever charged. Request only the fields in the Module 2 field mask; reviews or photos move every call to a higher price.
 
-**Open question for the interview:** which CRM, sending tool and AI model does Nexsale use today? The design keeps each behind one module so it can be swapped.
+**Open question for the interview:** which CRM, sending tool and AI model does Sales Lead Engine use today? The design keeps each behind one module so it can be swapped.
 
 ## Architecture and data model
 
@@ -90,9 +90,9 @@ The modules run in order from 1 to 8, but they only talk through Airtable, so an
 
 **Campaign status flow:** Draft → Sourcing → Ready → Live → Paused → Completed.
 
-### Airtable base: `Nexsale Lead Engine`
+### Airtable base: `Sales Lead Engine`
 
-**Clients** (new: Nexsale runs campaigns for several clients, and its guarantees are per client)
+**Clients** (new: Sales Lead Engine runs campaigns for several clients, and its guarantees are per client)
 
 | Field | Type | Notes |
 | --- | --- | --- |
@@ -286,11 +286,11 @@ Also on Leads: google\_place\_id (used to remove duplicates), lead\_type (Outbou
 
 ## Modules 9–11: inbound leads, CRM sync, Slack approvals
 
-These three cover the parts of Nexsale's business beyond cold outreach: warm leads from their quiz and ads, the CRM, and fast approvals for the team.
+These three cover the parts of Sales Lead Engine's business beyond cold outreach: warm leads from their quiz and ads, the CRM, and fast approvals for the team.
 
 ### Module 9 – Inbound lead handling (`09_inbound_leads.json`)
 
-- **Why:** Nexsale's homepage collects leads with a quiz and Meta ads, and its careers page hires a caller for warm inbound leads. This module gets those leads to the caller within minutes.
+- **Why:** Sales Lead Engine's homepage collects leads with a quiz and Meta ads, and its careers page hires a caller for warm inbound leads. This module gets those leads to the caller within minutes.
 - **Trigger:** Webhook. For the demo, a small n8n form with the same 6 questions as their quiz stands in for Web3Forms and Meta Lead Ads.
 - **Steps:**
   1. Normalise the payload (name, email, phone, company, quiz answers); lead\_type Inbound quiz or Inbound ad.
@@ -304,7 +304,7 @@ These three cover the parts of Nexsale's business beyond cold outreach: warm lea
 
 ### Module 10 – CRM sync to HubSpot (`10_crm_sync.json`)
 
-- **Why:** the JD asks for connecting CRM systems, and HubSpot is on Nexsale's site.
+- **Why:** the JD asks for connecting CRM systems, and HubSpot is on Sales Lead Engine's site.
 - **Trigger:** lead status changes to Interested or Meeting booked.
 - **Steps:**
   1. Search HubSpot for the contact by email; create or update it (name, company, phone, source campaign).
@@ -354,10 +354,10 @@ Added for Modules 9–11 and the tunnel: `HUBSPOT_TOKEN`, `SLACK_BOT_TOKEN`, `SL
 
 ## Repo structure and deliverables
 
-One GitHub repo, `nexsale-lead-engine`. Claude Code writes the files; the builder imports the workflows into n8n and connects the credentials.
+One GitHub repo, `sales-lead-engine`. Claude Code writes the files; the builder imports the workflows into n8n and connects the credentials.
 
 ```
-nexsale-lead-engine/
+sales-lead-engine/
 ├── README.md                  setup, architecture, demo steps
 ├── docker-compose.yml         n8n + Postgres, TZ=Europe/Berlin
 ├── .env.example
@@ -420,7 +420,7 @@ Build in this order; each phase ends with its unit tests, its workflow test (see
 
 ## Testing plan
 
-Testing runs at five levels, from single functions up to the full 3-click flow. Each level must pass before the next one starts, and the last level checks the system against what Nexsale asked for. All tests run in test mode: at most 10 companies, no emails to real companies.
+Testing runs at five levels, from single functions up to the full 3-click flow. Each level must pass before the next one starts, and the last level checks the system against what Sales Lead Engine asked for. All tests run in test mode: at most 10 companies, no emails to real companies.
 
 | Level | What is tested | Tool | When | Pass rule |
 | --- | --- | --- | --- | --- |
@@ -428,7 +428,7 @@ Testing runs at five levels, from single functions up to the full 3-click flow. 
 | 2. Workflow | One n8n workflow on its own, external APIs replaced by saved responses | `tests/workflows/run_module.py`, `MOCK_EXTERNAL=true` | End of each build phase | Expected Airtable records and Slack message, execution status success |
 | 3. Integration | Modules chained together with real APIs in test mode | `tests/integration/` | After phases 4, 6 and 8 | Every scenario below passes |
 | 4. End-to-end | The full 3-click flow, from form to booked meeting and dashboard | `tests/e2e/run_e2e.py` | Phase 9 and the day before the interview | All checks pass in one run, twice in a row |
-| 5. Acceptance | The finished system against Nexsale's requirements | Checklist below | After level 4 | Every row is Pass |
+| 5. Acceptance | The finished system against Sales Lead Engine's requirements | Checklist below | After level 4 | Every row is Pass |
 
 ### Test data (fixtures)
 
@@ -497,7 +497,7 @@ With `MOCK_EXTERNAL=true`, Google, AI, Gmail, Calendly and HubSpot calls return 
 
 The script plays the full demo with only the three clicks a person would make, and checks each step: form submitted → "Campaign ready" → "Approve and launch" → \[TEST\] emails in the test inbox → an "interested" reply from the test inbox → automatic answer → Calendly booking → HubSpot deal → dashboard shows the right numbers → weekly report runs. It counts the clicks (must be 3) and the time from form to "Campaign ready".
 
-### Level 5: acceptance checklist (what Nexsale asked for)
+### Level 5: acceptance checklist (what Sales Lead Engine asked for)
 
 | Requirement | How it's checked | Result |
 | --- | --- | --- |
@@ -569,6 +569,6 @@ Short answers to the questions the demo is likely to raise.
   - Verify every email before sending, and pause on high bounce rates (already in Module 6).
   - A tool like Instantly handles rotation and warm-up; it replaces the Gmail node in Module 6.
 - **How does it scale to many clients?** One Clients table, campaigns linked to clients, a Slack channel and Calendly link per client, and a dashboard filtered per client. A new client is a new record, not a new workflow.
-- **What does a lead cost?** The dashboard shows Google API and AI cost per lead and per meeting, so Nexsale can price campaigns and spot expensive ones. One Google request finds up to 20 companies, and the first 1,000 requests a month are free.
+- **What does a lead cost?** The dashboard shows Google API and AI cost per lead and per meeting, so Sales Lead Engine can price campaigns and spot expensive ones. One Google request finds up to 20 companies, and the first 1,000 requests a month are free.
 - **What would you build next?** LinkedIn tasks for a second channel (their software page mentions LinkedIn sequences), A/B test reports on subject lines, and connecting their real CRM and sending tool.
 - **Questions to ask them:** Which CRM and sending tool do you use today? How do you check replies now, and how long does it take? Where does the team lose the most time each week?

@@ -23,7 +23,7 @@ def main():
             print("test n8n already bootstrapped")
             return
     creds = json.loads(OUT.read_text()) if OUT.exists() else {
-        "email": "owner@nexsale-demo.test", "password": "T" + secrets.token_hex(8) + "a1!"}
+        "email": "owner@sales-lead-engine-demo.test", "password": "T" + secrets.token_hex(8) + "a1!"}
     s = requests.Session()
     r = s.post(BASE + "/rest/owner/setup", json={"email": creds["email"], "firstName": "Test", "lastName": "Owner", "password": creds["password"]}, timeout=10)
     if r.status_code >= 400:
