@@ -3,7 +3,7 @@
  * - Blocks the run (throws) if any recipient is not on TEST_RECIPIENT_ALLOWLIST.
  * - An empty allowlist blocks everything in test mode.
  * - DEMO_MODE: rewrites To to TEST_PROSPECT_EMAIL (internal notifications: to SENDER_EMAIL), drops Cc/Bcc and marks
- *   the message as a test with the header X-Nexsale-Test (no visible [TEST] in the subject – user's decision 2026-11-15).
+ *   the message as a test with the header X-Sales-Lead-Engine-Test (no visible [TEST] in the subject – user's decision 2026-11-15).
  * - Real mode (DEMO_MODE=false) additionally needs ALLOW_REAL_SENDING=true, otherwise it blocks.
  */
 class GuardError extends Error {
@@ -45,7 +45,7 @@ function guardEmail(msg, cfg) {
     out.cc = '';
     out.bcc = '';
     out.subject = String(msg.subject || '').replace(/^\s*\[TEST\]\s*/, '');
-    out.testMarker = true; // becomes the header X-Nexsale-Test: true
+    out.testMarker = true; // becomes the header X-Sales-Lead-Engine-Test: true
     out.original_to = original.to.join(', ');
   } else if (!cfg.allowRealSending) {
     throw new GuardError('Guard: DEMO_MODE is off but ALLOW_REAL_SENDING is not true – blocked', { to: original.to });

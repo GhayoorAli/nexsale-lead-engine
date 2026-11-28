@@ -104,7 +104,7 @@ describe('crm', () => {
     expect(CRM.contactProps(lead).properties).toMatchObject({ email: 't.becker@x.example', firstname: 'Thomas', lastname: 'Becker' });
     expect(CRM.contactProps(lead).properties.lifecyclestage).toBeUndefined();
     expect(CRM.contactProps(lead, { create: true }).properties.lifecyclestage).toBe('lead');
-    expect(Object.keys(CRM.contactProps(lead).properties).every((k) => !k.startsWith('nexsale'))).toBe(true);
+    expect(Object.keys(CRM.contactProps(lead).properties).every((k) => !k.startsWith('lead_engine'))).toBe(true);
     expect(CRM.companyProps(lead).properties.domain).toBe('x.example');
     const d = CRM.dealProps(lead, { start_time: '2026-11-25T09:00:00Z' }, '123');
     expect(d.properties).toMatchObject({ dealname: 'Glanzwerk – Erstgespräch (lead 7)', dealstage: 'appointmentscheduled', hubspot_owner_id: '123' });
@@ -185,7 +185,7 @@ describe('calendly', () => {
     expect(CAL.meetingAction(p, []).reason).toBe('unknown meeting');
   });
   test('booking link carries the lead id; utm_content is parsed back', () => {
-    expect(CAL.bookingLink('https://calendly.com/x/15min', 'recL1')).toBe('https://calendly.com/x/15min?utm_source=nexsale&utm_content=recL1');
+    expect(CAL.bookingLink('https://calendly.com/x/15min', 'recL1')).toBe('https://calendly.com/x/15min?utm_source=sales-lead-engine&utm_content=recL1');
     expect(CAL.bookingLink('https://calendly.com/x?a=1', 'r')).toMatch(/\?a=1&utm_source/);
     expect(CAL.bookingLink('', 'r')).toBe('');
     expect(CAL.parseCalendly({ event: 'invitee.created', payload: { email: 'a@b.de', tracking: { utm_content: 'recL1' } } }).utm_content).toBe('recL1');

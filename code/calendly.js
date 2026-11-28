@@ -36,7 +36,7 @@ function meetingAction(parsed, existingMeetings) {
 /** Booking link that tells the webhook which lead booked (Calendly passes utm_content back). */
 function bookingLink(link, leadRecordId) {
   if (!link) return '';
-  return link + (link.includes('?') ? '&' : '?') + 'utm_source=nexsale&utm_content=' + encodeURIComponent(leadRecordId || '');
+  return link + (link.includes('?') ? '&' : '?') + 'utm_source=sales-lead-engine&utm_content=' + encodeURIComponent(leadRecordId || '');
 }
 
 /** Calendly-Webhook-Signature: "t=<ts>,v1=<hmac_sha256(key, t + '.' + body)>" */

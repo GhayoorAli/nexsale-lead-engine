@@ -2,7 +2,7 @@
 const { Workflow } = require('../n8n_builder');
 
 function reporting() {
-  const w = new Workflow('08_reporting', 'Nexsale 08 – Dashboard metrics and weekly report', { description: 'Writes funnel, rates, costs and guarantee progress onto Campaigns/Clients (Airtable Interface reads them). Monday 08:00: AI summary to Slack + email.' });
+  const w = new Workflow('08_reporting', 'Sales Lead Engine 08 – Dashboard metrics and weekly report', { description: 'Writes funnel, rates, costs and guarantee progress onto Campaigns/Clients (Airtable Interface reads them). Monday 08:00: AI summary to Slack + email.' });
   w.schedule('Every hour (metrics)', { field: 'hours', hoursInterval: 1 });
   w.at(0, 1);
   w.schedule('Monday 08:00 (weekly report)', { field: 'cronExpression', expression: '0 8 * * 1' });
@@ -91,7 +91,7 @@ return [{ json: { slack: { ref: 'weekly', text }, email: { ref: 'weekly-' + m.ge
 }
 
 function dashboard() {
-  const w = new Workflow('08b_dashboard', 'Nexsale 08b – Live dashboard', { description: 'GET /webhook/dashboard[?client=<id>]: guarantee (replies vs 20, meetings vs 4–5) with pace, KPIs, funnel, campaigns, A/B subject test, recent replies, upcoming meetings. Computed live from Airtable.' });
+  const w = new Workflow('08b_dashboard', 'Sales Lead Engine 08b – Live dashboard', { description: 'GET /webhook/dashboard[?client=<id>]: guarantee (replies vs 20, meetings vs 4–5) with pace, KPIs, funnel, campaigns, A/B subject test, recent replies, upcoming meetings. Computed live from Airtable.' });
   w.webhook('Dashboard request', 'dashboard', { method: 'GET', responseMode: 'responseNode' });
   w.basicLogin('Dashboard request');
   w.config();

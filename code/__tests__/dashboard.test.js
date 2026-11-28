@@ -1,7 +1,7 @@
 const D = require('../dashboard');
 
 const now = '2026-11-15T12:00:00.000Z'; // day 15 of 30 → ~47 % of the month elapsed
-const clients = [{ id: 'cN', name: 'Nexsale GmbH', target_positive_replies: 20, target_meetings: 4 }, { id: 'cR', name: 'Real Service GmbH', target_positive_replies: 20, target_meetings: 4 }];
+const clients = [{ id: 'cN', name: 'Sales Lead Engine', target_positive_replies: 20, target_meetings: 4 }, { id: 'cR', name: 'Real Service GmbH', target_positive_replies: 20, target_meetings: 4 }];
 const campaigns = [
   { id: 'k1', name: 'Reinigungsfirmen Berlin', client: ['cN'], status: 'Live', created_at: '2026-11-10', google_api_cost_eur: 0.032, ai_cost_eur: 0.968 },
   { id: 'k2', name: 'Hausverwaltungen Berlin', client: ['cR'], status: 'Live', created_at: '2026-11-12', google_api_cost_eur: 0, ai_cost_eur: 0.5 },
@@ -34,7 +34,7 @@ test('client filter shows only that client', () => {
 });
 
 test('guarantee pace: behind plan in the middle of the month with 1 of 20', () => {
-  const g = D.dashboardData(input).guarantees.find((x) => x.name === 'Nexsale GmbH');
+  const g = D.dashboardData(input).guarantees.find((x) => x.name === 'Sales Lead Engine');
   expect(g.positive_replies).toBe(1);
   expect(g.replyPace.state).toBe('warning');
   expect(g.replyPace.label).toMatch(/hinter Plan \(Soll heute 10\)/);
@@ -56,7 +56,7 @@ test('A/B subject test counts sent and replied first emails per variant; winner 
 
 test('renders a complete, escaped, responsive page', () => {
   const h = D.renderDashboard(input);
-  expect(h).toMatch(/<title>Nexsale Dashboard<\/title>/);
+  expect(h).toMatch(/<title>Sales Lead Engine Dashboard<\/title>/);
   expect(h).toMatch(/http-equiv="refresh" content="60"/);
   expect(h).toMatch(/Garantie/);
   expect(h).toMatch(/hinter Plan/);

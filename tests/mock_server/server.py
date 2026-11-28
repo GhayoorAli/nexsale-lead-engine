@@ -90,10 +90,10 @@ AUTONUMBER = {"Clients": "client_id", "Campaigns": "campaign_id", "Leads": "lead
               "Replies": "reply_id", "Meetings": "meeting_id", "Tasks": "task_id", "Logs": "log_id", "Blocklist": "block_id"}
 
 DEFAULT_CLIENT = {
-    "name": "Real Service GmbH", "industry": "Gebäudereinigung", "calendly_link": "https://calendly.com/nexsale-demo/15min",
-    "sender_name": "Anna Berger", "sender_title": "Business Development", "sender_company": "Nexsale GmbH (Demo)",
-    "sender_phone": "+49 30 0000000", "sender_website": "https://nexsale.example", "is_default": True,
-    "qualifying_questions": "Wie groß ist die Fläche ungefähr, und wann endet Ihr aktueller Reinigungsvertrag?", "sender_company_footer": "Nexsale GmbH (Demo) · Beispielstraße 1, 10115 Berlin · Geschäftsführer: Max Beispiel · HRB 000000 B",
+    "name": "Real Service GmbH", "industry": "Gebäudereinigung", "calendly_link": "https://calendly.com/sales-lead-engine-demo/15min",
+    "sender_name": "Anna Berger", "sender_title": "Business Development", "sender_company": "Sales Lead Engine (Demo)",
+    "sender_phone": "+49 30 0000000", "sender_website": "https://sales-lead-engine.example", "is_default": True,
+    "qualifying_questions": "Wie groß ist die Fläche ungefähr, und wann endet Ihr aktueller Reinigungsvertrag?", "sender_company_footer": "Sales Lead Engine (Demo) · Beispielstraße 1, 10115 Berlin · Geschäftsführer: Max Beispiel · HRB 000000 B",
     "target_positive_replies": 20, "target_meetings": 4, "hubspot_owner_id": "", "slack_channel": "#leads",
 }
 
@@ -725,13 +725,13 @@ class Handler(BaseHTTPRequestHandler):
                 m["text"], m["blocks"] = body.get("text", m["text"]), body.get("blocks", m["blocks"])
             return self._json(200, {"ok": bool(m), "ts": body.get("ts"), "error": None if m else "message_not_found"})
         if method == "auth.test":
-            return self._json(200, {"ok": True, "user": "nexsale-bot"})
+            return self._json(200, {"ok": True, "user": "sales-lead-engine-bot"})
         return self._json(200, {"ok": False, "error": "unknown_method"})
 
     # ---- gmail
     def gmail(self, method, path, body):
         if path.endswith("/profile"):
-            return self._json(200, {"emailAddress": "sender.test@nexsale-demo.test", "messagesTotal": len(STATE["gmail"])})
+            return self._json(200, {"emailAddress": "sender.test@sales-lead-engine-demo.test", "messagesTotal": len(STATE["gmail"])})
         if path.endswith("/messages/send"):
             raw = body.get("raw", "")
             pad = "=" * (-len(raw) % 4)
@@ -766,7 +766,7 @@ class Handler(BaseHTTPRequestHandler):
             mid = "msg" + uuid.uuid4().hex[:12]
             thread = body.get("threadId") or ("thr" + uuid.uuid4().hex[:12])
             m = {"id": mid, "threadId": thread, "to": headers.get("to", ""), "from": dec_word(headers.get("from", "")),
-                 "subject": dec_word(headers.get("subject", "")), "body": text, "html": html, "test_marker": headers.get("x-nexsale-test", ""),
+                 "subject": dec_word(headers.get("subject", "")), "body": text, "html": html, "test_marker": headers.get("x-sales-lead-engine-test", ""),
                  "in_reply_to": headers.get("in-reply-to"), "sent_at": now_iso()}
             STATE["gmail"].append(m)
             return self._json(200, {"id": mid, "threadId": thread, "labelIds": ["SENT"]})
@@ -837,7 +837,7 @@ class Handler(BaseHTTPRequestHandler):
             if e:
                 e["event"]["status"] = "canceled"
             STATE["calendly_cancellations"].append({"uuid": uuid, "reason": (body or {}).get("reason"), "auth": self.headers.get("Authorization", "")[:7]})
-            return self._json(201, {"resource": {"canceled_by": "Nexsale Lead Engine", "reason": (body or {}).get("reason"), "canceler_type": "host"}})
+            return self._json(201, {"resource": {"canceled_by": "Sales Lead Engine", "reason": (body or {}).get("reason"), "canceler_type": "host"}})
         m = re.match(r"^/calendly/scheduled_events/([^/]+)/invitees$", path)
         if m:
             e = next((x for x in STATE["calendly"] if x["event"]["uri"].rsplit("/", 1)[-1] == m.group(1)), None)
@@ -848,7 +848,7 @@ class Handler(BaseHTTPRequestHandler):
     def dns(self, query):
         name = (query.get("name") or [""])[0].lower().rstrip(".")
         web_map = json.loads((FIX / "web_map.json").read_text())
-        known = name in web_map or name.endswith("nexsale-demo.test") or name == "keller-objektservice.example"
+        known = name in web_map or name.endswith("sales-lead-engine-demo.test") or name == "keller-objektservice.example"
         if known:
             return self._json(200, {"Status": 0, "Answer": [{"name": name + ".", "type": 15, "TTL": 300, "data": f"10 mx.{name}."}]})
         return self._json(200, {"Status": 3, "Answer": []})

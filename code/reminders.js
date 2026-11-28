@@ -18,7 +18,7 @@ function reminderEmail(meeting, lead, client, berlinTime, ve) {
   const text = `ich freue mich auf unser Gespräch am ${berlinTime}. Falls etwas dazwischenkommt, können Sie den Termin über den Link in der Calendly-Bestätigung verschieben.`;
   const body = ve
     ? ve.ensureFrame(text, { contactName: lead.contact_name, contactSalutation: lead.contact_salutation, signature: ve.buildSignature(client || {}) })
-    : `Guten Tag ${lead.contact_name || ''},\n\n${text}\n\nMit freundlichen Grüßen\n\n${(client && client.sender_name) || 'Ihr Nexsale-Team'}`.replace(/Tag \s*,/, 'Tag,');
+    : `Guten Tag ${lead.contact_name || ''},\n\n${text}\n\nMit freundlichen Grüßen\n\n${(client && client.sender_name) || 'Ihr Sales-Lead-Engine-Team'}`.replace(/Tag \s*,/, 'Tag,');
   return { to: lead.email, subject: 'Erinnerung: unser Termin morgen', body, purpose: 'reminder' };
 }
 

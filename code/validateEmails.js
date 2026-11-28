@@ -3,9 +3,9 @@
  * Rules (PLAN.md Module 4): 4 steps, message text < 90 words (salutation, signature and footer excluded), formal "Sie" only,
  * no placeholders, no exclamation marks, a legal footer on every final email.
  */
-const MAX_WORDS = 90; // first email: under 90 words (Nexsale blog: max. 90)
-const MAX_FOLLOWUP_WORDS = 50; // follow-ups: max. 50 words, one new angle (Nexsale blog)
-const MAX_SUBJECT_WORDS = 5; // subject lines: max. 5 words (Nexsale blog)
+const MAX_WORDS = 90; // first email: under 90 words (Sales Lead Engine blog: max. 90)
+const MAX_FOLLOWUP_WORDS = 50; // follow-ups: max. 50 words, one new angle (Sales Lead Engine blog)
+const MAX_SUBJECT_WORDS = 5; // subject lines: max. 5 words (Sales Lead Engine blog)
 const INFORMAL_RE = /\b(du|dich|dir|dein|deine|deinen|deinem|deiner|deines|euch|euer|eure|ihr seid|hast du|kannst du)\b/i;
 const PLACEHOLDER_RE = /(\{\{|\}\}|\[(?:name|firma|company|vorname|nachname|placeholder)[^\]]*\]|<<|>>|\bXXX\b|\bTODO\b|lorem ipsum)/i;
 const FOOTER_MARKER = 'Antworten Sie mit STOP';
@@ -89,7 +89,7 @@ function validateSequence(emails, opts) {
  *  where the contact data comes from (GDPR Art. 14) and the opt-out. */
 function buildFooter(client) {
   client = client || {};
-  const lines = ['-- ', client.sender_company_footer || client.sender_company || client.name || 'Nexsale GmbH'];
+  const lines = ['-- ', client.sender_company_footer || client.sender_company || client.name || 'Sales Lead Engine'];
   lines.push('Ihre geschäftlichen Kontaktdaten stammen aus dem öffentlichen Impressum Ihrer Website.');
   lines.push('Antworten Sie mit STOP, wenn Sie keine weiteren E-Mails erhalten möchten.');
   return lines.join('\n');

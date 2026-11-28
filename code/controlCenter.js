@@ -90,8 +90,8 @@ function layout(o, title, body) {
   const flash = o.params && o.params.msg ? `<div class="flash ${o.params.err ? 'bad' : 'good'}">${esc(o.params.msg)}</div>` : '';
   const demo = o.cfg && o.cfg.demoMode ? '<span class="badge good">Testmodus: alle E-Mails nur an die Test-Inbox</span>' : '<span class="badge bad">ECHTVERSAND AKTIV</span>';
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · Nexsale Control Center</title><style>${CSS}</style></head><body>
-<header><div class="brand">Nexsale <span>Control Center</span></div><div class="hdr">${demo}<small>${esc(o.user || '')}</small></div></header>
+<title>${esc(title)} · Sales Lead Engine Control Center</title><style>${CSS}</style></head><body>
+<header><div class="brand">Sales Lead Engine <span>Control Center</span></div><div class="hdr">${demo}<small>${esc(o.user || '')}</small></div></header>
 <div class="shell"><nav>${nav}<a href="/webhook/dashboard">Dashboard ↗</a></nav>
 <main><h1>${esc(title)}</h1>${flash}${body}</main></div></body></html>`;
 }
@@ -342,7 +342,7 @@ function pageClients(o) {
   }).join('') || '<tr><td colspan="4">Noch keine Clients.</td></tr>';
   return layout(o, 'Clients', `<div class="actions"><a class="btn primary" href="${href('client', { id: 'new' })}">+ Neuer Client</a></div>
     <div class="tw"><table><tr><th>Client</th><th>Absender</th><th>Angebot</th><th>Kampagnen</th></tr>${rows}</table></div>
-    <p class="muted">Der Standard-Client wird verwendet, wenn eine Kampagne ohne Client angelegt wird (Nexsales eigene Akquise).</p>`);
+    <p class="muted">Der Standard-Client wird verwendet, wenn eine Kampagne ohne Client angelegt wird (Sales Lead Engines eigene Akquise).</p>`);
 }
 
 function pageClient(o) {

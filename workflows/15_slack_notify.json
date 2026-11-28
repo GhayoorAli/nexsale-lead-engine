@@ -1,6 +1,6 @@
 {
   "id": "NxsWf15SlackNtfy",
-  "name": "Nexsale 15 – Slack notify",
+  "name": "Sales Lead Engine 15 – Slack notify",
   "active": false,
   "versionId": "f2dc57f6-cb2f-48d1-8658-e18bd4057e37",
   "nodes": [
@@ -157,7 +157,7 @@
   "staticData": null,
   "meta": {
     "templateCredsSetupCompleted": false,
-    "nexsaleFile": "15_slack_notify",
+    "leadEngineFile": "15_slack_notify",
     "description": "Posts or updates a Slack message with the bot token; fails loudly when Slack says ok:false."
   },
   "pinData": {},

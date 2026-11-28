@@ -229,13 +229,13 @@ def f4_credentials(stack, mock):
     mock.fail("gmail", 401, 3)
     _, ex, st = rm.run(stack, lambda: stack.webhook("sending-run", {}), expect=["06_sending", "00_error_handler"], timeout=120)
     alerts = [m.get("text", "") for m in mock.state()["slack_webhook"]]
-    c.ok(any("Nexsale 13" in a or "Nexsale 06" in a for a in alerts), "Gmail 401 → Slack alert names the workflow", alerts)
+    c.ok(any("Sales Lead Engine 13" in a or "Sales Lead Engine 06" in a for a in alerts), "Gmail 401 → Slack alert names the workflow", alerts)
     c.ok(next(e for e in mock.table("Emails") if e["step"] == 1)["status"] == "Approved", "the email is not marked Sent (will retry next tick)")
     mock.reset()
     mock.fail("slack", 401, 3)
     rm.run(stack, lambda: stack.webhook("inbound-lead", fixture("webhooks/quiz_submission.json")), expect=["09_inbound_leads", "00_error_handler"], timeout=120)
     alerts = [m.get("text", "") for m in mock.state()["slack_webhook"]]
-    c.ok(any("Nexsale 15" in a or "Nexsale 09" in a for a in alerts), "Slack bot token expired → alert via the independent webhook", alerts)
+    c.ok(any("Sales Lead Engine 15" in a or "Sales Lead Engine 09" in a for a in alerts), "Slack bot token expired → alert via the independent webhook", alerts)
     return c
 
 
@@ -263,7 +263,7 @@ def f6_rerun(stack, mock):
 # ---------------------------------------------------------------- safety tests
 def compose(env_file):
     env = dict(os.environ, TEST_ENV_FILE=env_file)
-    subprocess.run(["docker", "compose", "-p", "nexsale-test", "-f", "docker-compose.yml", "-f", "docker-compose.test.yml", "up", "-d", "n8n"],
+    subprocess.run(["docker", "compose", "-p", "sales-lead-engine-test", "-f", "docker-compose.yml", "-f", "docker-compose.test.yml", "up", "-d", "n8n"],
                    cwd=ROOT, env=env, check=True, capture_output=True)
     time.sleep(3)
     wait_for(safe_get_health, timeout=120, what="n8n ready")
@@ -295,7 +295,7 @@ def x1_real_company_blocked(stack, mock):
         c.ok(mock.table("Emails")[0]["status"] == "Approved", "email not marked Sent")
     finally:
         compose("tests/test.env")
-        c.ok(subprocess.run(["docker", "exec", "nexsale-test-n8n-1", "printenv", "TEST_PROSPECT_EMAIL"], capture_output=True, text=True).stdout.strip() == PROSPECT,
+        c.ok(subprocess.run(["docker", "exec", "sales-lead-engine-test-n8n-1", "printenv", "TEST_PROSPECT_EMAIL"], capture_output=True, text=True).stdout.strip() == PROSPECT,
              "test stack restored to the safe config")
     return c
 

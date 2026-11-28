@@ -46,12 +46,12 @@ def prepare(seq, v):
     return json.loads(out)
 
 
-CLIENT = {"sender_name": "Anna Berger", "sender_title": "Business Development", "sender_company": "Nexsale GmbH"}
+CLIENT = {"sender_name": "Anna Berger", "sender_title": "Business Development", "sender_company": "Sales Lead Engine"}
 OFFER = subprocess.run(["node", "-e", "console.log(require('./code/validateEmails').offerText({}, 'Reinigungsunternehmen'))"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
 
 
 def with_sender(v):
-    """the input may carry its own client (sender_*, offer) – e.g. a Real Service client campaign; default: Nexsale"""
+    """the input may carry its own client (sender_*, offer) – e.g. a Real Service client campaign; default: Sales Lead Engine"""
     return dict({"sender_name": CLIENT["sender_name"], "sender_title": CLIENT["sender_title"], "sender_company": CLIENT["sender_company"], "offer": OFFER}, **v)
 
 

@@ -1,6 +1,6 @@
 {
   "id": "NxsWf02LeadSourc",
-  "name": "Nexsale 02 – Lead sourcing (Google Places)",
+  "name": "Sales Lead Engine 02 – Lead sourcing (Google Places)",
   "active": false,
   "versionId": "9aad5bf3-d45b-44c7-870d-dac41c799cb3",
   "nodes": [
@@ -603,7 +603,7 @@
   "staticData": null,
   "meta": {
     "templateCredsSetupCompleted": false,
-    "nexsaleFile": "02_lead_sourcing",
+    "leadEngineFile": "02_lead_sourcing",
     "description": "Max leads from the form decides the size: Google is searched page by page (20 per page) and stops as soon as enough companies are found. Max leads 10 = 1 request."
   },
   "pinData": {},

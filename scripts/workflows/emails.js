@@ -2,7 +2,7 @@
 const { Workflow } = require('../n8n_builder');
 
 function aiEmails() {
-  const w = new Workflow('04_ai_emails', 'Nexsale 04 – AI emails and Campaign ready', { description: '4-step German sequence per Enriched lead, AI quality check (80+), rewrite once, then "Campaign ready" in Slack + email.' });
+  const w = new Workflow('04_ai_emails', 'Sales Lead Engine 04 – AI emails and Campaign ready', { description: '4-step German sequence per Enriched lead, AI quality check (80+), rewrite once, then "Campaign ready" in Slack + email.' });
   w.schedule('Every 5 minutes', { field: 'minutes', minutesInterval: 5 });
   w.at(0, 1);
   w.webhook('Run now', 'ai-emails-run');
@@ -30,7 +30,7 @@ return leads.map((l) => {
   const client = clients.find((k) => k.id === c.client_record_id) || clients[0] || {};
   return { json: { ref: l.id, prompt_id: 'email_sequence', max_tokens: 1600,
     validate_opts: { senderName: client.sender_name || 'Anna Berger', contactName: l.contact_name || '', contactSalutation: l.contact_salutation || '', signature: M.validateEmails.buildSignature(client) }, vars: {
-    sender_name: client.sender_name || 'Anna Berger', sender_title: client.sender_title || 'Neukundengewinnung', sender_company: client.sender_company || client.name || 'Nexsale GmbH',
+    sender_name: client.sender_name || 'Anna Berger', sender_title: client.sender_title || 'Neukundengewinnung', sender_company: client.sender_company || client.name || 'Sales Lead Engine',
     offer: M.validateEmails.offerText(client, c.industry), writing_notes: String(client.writing_notes || '').trim() || '(keine)', industry: c.industry || '', target_role: c.target_role || 'Geschäftsführer',
     company_name: l.company_name, city: l.city || c.city || '', contact_name: l.contact_name || 'unbekannt', contact_role: l.contact_role || '',
     company_summary: l.company_summary || '(keine Beschreibung)', trigger: l.trigger || '(kein Anlass bekannt)', google_rating: l.google_rating || '-', review_count: l.review_count || 0,
@@ -189,7 +189,7 @@ return $('Campaign ready messages').all().map((i) => {
   const m = M.notifications.campaignReadyEmail({ name: i.json.name, client: i.json.client, sender: i.json.sender, leadCount: i.json.approvedCount, avgScore: i.json.avgScore,
     avgQuality: i.json.avgQuality, flagged: i.json.flagged, rejected: i.json.rejected, samples: i.json.samples, warnings: i.json.warnings,
     controlUrl: cfg.n8nBaseUrl + '/webhook/app?p=campaign&id=' + i.json.ref });
-  return { json: { ref: 'ready-' + i.json.ref, to: cfg.senderEmail || cfg.testProspectEmail, purpose: 'internal', fromName: 'Nexsale Lead Engine', subject: m.subject, body: m.body, html: m.html } };
+  return { json: { ref: 'ready-' + i.json.ref, to: cfg.senderEmail || cfg.testProspectEmail, purpose: 'internal', fromName: 'Sales Lead Engine', subject: m.subject, body: m.body, html: m.html } };
 });`);
   w.execWorkflow('Send Campaign ready email', '13_send_email');
 

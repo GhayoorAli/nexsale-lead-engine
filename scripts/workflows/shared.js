@@ -2,7 +2,7 @@
 const { Workflow, CFG, loadPrompts } = require('../n8n_builder');
 
 function errorHandler() {
-  const w = new Workflow('00_error_handler', 'Nexsale 00 – Error handler', { errorWorkflow: false, description: 'Error Workflow of every other workflow: writes Logs and alerts Slack.' });
+  const w = new Workflow('00_error_handler', 'Sales Lead Engine 00 – Error handler', { errorWorkflow: false, description: 'Error Workflow of every other workflow: writes Logs and alerts Slack.' });
   w.errorTrigger('Error Trigger');
   w.config();
   w.code('Format error', [], `
@@ -30,7 +30,7 @@ return [{ json: {
 }
 
 function sendEmail() {
-  const w = new Workflow('13_send_email', 'Nexsale 13 – Send email (guarded)', { description: 'The ONLY place that sends email. Blocklist + allowlist guard right before the send node. DEMO_MODE: prospect mails → test inbox, internal notifications → sender, header X-Nexsale-Test.' });
+  const w = new Workflow('13_send_email', 'Sales Lead Engine 13 – Send email (guarded)', { description: 'The ONLY place that sends email. Blocklist + allowlist guard right before the send node. DEMO_MODE: prospect mails → test inbox, internal notifications → sender, header X-Sales-Lead-Engine-Test.' });
   w.subTrigger('When called');
   w.config();
   w.atList('Load Blocklist', 'Blocklist', null, { notes: 'Blocklist is checked before every send' });
@@ -46,12 +46,12 @@ for (const m of msgs) {
   if (hit) throw new M.guard.GuardError('Guard: recipient ' + hit + ' is on the Blocklist (ref ' + m.ref + ')');
   const g = M.guard.guardEmail(m, cfg); // throws -> run stops -> error handler alerts Slack
   const raw = M.mime.buildRawEmail({ from: cfg.senderEmail, fromName: m.fromName, to: g.to, subject: g.subject, body: m.body, html: m.html, inReplyTo: m.inReplyTo,
-    extraHeaders: g.testMarker ? { 'X-Nexsale-Test': 'true' } : {}, listUnsubscribe: cfg.senderEmail ? '<mailto:' + cfg.senderEmail + '?subject=STOP>' : '' });
+    extraHeaders: g.testMarker ? { 'X-Sales-Lead-Engine-Test': 'true' } : {}, listUnsubscribe: cfg.senderEmail ? '<mailto:' + cfg.senderEmail + '?subject=STOP>' : '' });
   const body = { raw };
   if (m.threadId) body.threadId = m.threadId;
   out.push({ json: { ref: m.ref, gmail: body, sent_to: g.to, original_to: g.original_to || g.to, subject: g.subject, purpose: m.purpose || 'outreach' } });
 }
-return out;`, { notes: 'SAFETY GUARD: stops the run if any recipient is not on TEST_RECIPIENT_ALLOWLIST; DEMO_MODE rewrites To (internal → sender, all others → test inbox) and marks the mail with X-Nexsale-Test.' });
+return out;`, { notes: 'SAFETY GUARD: stops the run if any recipient is not on TEST_RECIPIENT_ALLOWLIST; DEMO_MODE rewrites To (internal → sender, all others → test inbox) and marks the mail with X-Sales-Lead-Engine-Test.' });
   w.ifTrue('Mock?', `${CFG('mock')}`);
   w.at(5, 1);
   w.http('Send via mock Gmail', { method: 'POST', url: `={{ ${CFG('gmailUrl')} }}/users/me/messages/send`, body: '$json.gmail', notes: 'MOCK_EXTERNAL=true: test inbox in tests/mock_server' });
@@ -74,7 +74,7 @@ return $input.all().map((it, i) => ({ json: {
 
 function aiCall() {
   const prompts = loadPrompts();
-  const w = new Workflow('14_ai_call', 'Nexsale 14 – AI call (JSON, validated, 1 retry)', { description: 'Every AI call: prompt from prompts/*.md, JSON only, validated, retried once on invalid output.' });
+  const w = new Workflow('14_ai_call', 'Sales Lead Engine 14 – AI call (JSON, validated, 1 retry)', { description: 'Every AI call: prompt from prompts/*.md, JSON only, validated, retried once on invalid output.' });
   w.subTrigger('When called');
   w.config();
   w.code('Build request', ['aiRequest'], `
@@ -146,7 +146,7 @@ return $input.all().map((it) => ({ json: { ref: it.json.ref, prompt_id: it.json.
 }
 
 function slackNotify() {
-  const w = new Workflow('15_slack_notify', 'Nexsale 15 – Slack notify', { description: 'Posts or updates a Slack message with the bot token; fails loudly when Slack says ok:false.' });
+  const w = new Workflow('15_slack_notify', 'Sales Lead Engine 15 – Slack notify', { description: 'Posts or updates a Slack message with the bot token; fails loudly when Slack says ok:false.' });
   w.subTrigger('When called');
   w.config();
   w.code('Prepare', [], `

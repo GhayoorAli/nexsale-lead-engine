@@ -20,12 +20,12 @@ because that is how a reply is matched to its lead). Replies are picked up withi
 
 | # | Do | Expected |
 |---|---|---|
-| A1 | Control Center → **+ Neue Kampagne**: name "Test Leipzig", client Nexsale GmbH, industry "Reinigungsunternehmen", city "Leipzig", size 10-49, target role "Geschäftsführer, Inhaber", **Max leads 10** → Start | redirected to the campaigns list; the campaign shows Sourcing |
+| A1 | Control Center → **+ Neue Kampagne**: name "Test Leipzig", client Sales Lead Engine, industry "Reinigungsunternehmen", city "Leipzig", size 10-49, target role "Geschäftsführer, Inhaber", **Max leads 10** → Start | redirected to the campaigns list; the campaign shows Sourcing |
 | A2 | Open the campaign and wait 1–3 minutes (reload) | leads appear: found → checked (Impressum, contact, email) → emails written; status **Ready** |
 | A3 | Check **Max leads**: count the leads | about 10 (fewer only if companies had no website or were already known) |
 | A4 | Slack #leads | **"Campaign ready: Test Leipzig"** with facts, 3 sample emails and the button **Approve and launch** |
 | A5 | Sender inbox | the internal email **"Kampagne bereit: Test Leipzig"** (professional layout). The test prospect inbox gets **nothing** |
-| A6 | Open a lead → read its 4 emails | salutation (Herr/Frau + name), short personal first email with paragraphs and a closing question, signature David Gretschmann, Nexsale Impressum footer, no "[TEST]" in the subject |
+| A6 | Open a lead → read its 4 emails | salutation (Herr/Frau + name), short personal first email with paragraphs and a closing question, signature David Gretschmann, Sales Lead Engine Impressum footer, no "[TEST]" in the subject |
 | A7 | Rejected leads (campaign page) | each has a reason, e.g. "no email found in Impressum" |
 
 **Improve emails before launch (features 1, 3, 5):**
@@ -34,7 +34,7 @@ because that is how a reply is matched to its lead). Replies are picked up withi
 |---|---|---|
 | A8 | Lead page → edit an email's subject or text → save | saved; salutation, signature and footer added automatically |
 | A9 | Edit an email so it breaks a rule (e.g. 150 words or a 9-word subject) → save | refused with the rule that was broken |
-| A10 | Clients → Nexsale GmbH → **writing notes**, e.g. "Immer Sie-Form, Fokus auf planbare Termine" → save | saved |
+| A10 | Clients → Sales Lead Engine → **writing notes**, e.g. "Immer Sie-Form, Fokus auf planbare Termine" → save | saved |
 | A11 | Campaign page → **Alle E-Mails neu schreiben** | emails are rewritten within a few minutes and follow the notes |
 | A12 | A lead with status Needs review (if any) → **Lead freigeben** | lead Approved, included in the launch |
 | A13 | Lead page → **Lead ausschließen** | lead excluded, not sent |

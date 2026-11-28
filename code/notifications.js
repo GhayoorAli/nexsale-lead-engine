@@ -36,14 +36,14 @@ function campaignReadyEmail(c) {
     ...samples.flatMap((s, i) => [line, (i + 1) + '. ' + s.company + ' (Score ' + s.score + ', Qualität ' + s.quality + ')', 'Betreff: ' + s.subject, '', withoutFooter(s.body), '']),
     line, '',
     'Nächster Schritt: Kampagne prüfen und mit "Approve and launch" starten – in Slack #leads oder im Control Center' + (o.controlUrl ? ':\n' + o.controlUrl : '.'),
-    '', 'Nexsale Lead Engine'].filter((x, i, a) => !(x === '' && a[i - 1] === '')).join('\n');
+    '', 'Sales Lead Engine'].filter((x, i, a) => !(x === '' && a[i - 1] === '')).join('\n');
 
   const td = 'padding:6px 0;border-bottom:1px solid #ececea;font:14px/1.4 Arial,Helvetica,sans-serif;';
   const html = `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
 <body style="margin:0;padding:0;background:#f4f4f2;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f2;padding:24px 12px;"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;border:1px solid #e3e2de;border-radius:10px;">
-<tr><td style="padding:22px 26px 6px;font:13px Arial,Helvetica,sans-serif;color:#6a6a64;">Nexsale Lead Engine</td></tr>
+<tr><td style="padding:22px 26px 6px;font:13px Arial,Helvetica,sans-serif;color:#6a6a64;">Sales Lead Engine</td></tr>
 <tr><td style="padding:0 26px 10px;font:bold 21px/1.3 Arial,Helvetica,sans-serif;color:#1b1b1a;">Kampagne bereit: ${esc(o.name)}</td></tr>
 <tr><td style="padding:0 26px 16px;font:14px/1.5 Arial,Helvetica,sans-serif;color:#1b1b1a;">Die E-Mails sind geschrieben und geprüft. Bitte kurz ansehen und starten.</td></tr>
 ${warnings.length ? `<tr><td style="padding:0 26px 14px;"><div style="background:#fdecea;border:1px solid #f1b7b0;border-radius:8px;padding:10px 14px;font:14px/1.5 Arial,Helvetica,sans-serif;color:#8a1c12;"><b>Achtung vor dem Start:</b><br>${warnings.map((w) => esc(w)).join('<br>')}</div></td></tr>` : ''}

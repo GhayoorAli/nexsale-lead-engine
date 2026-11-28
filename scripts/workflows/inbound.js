@@ -2,10 +2,10 @@
 const { Workflow, CFG } = require('../n8n_builder');
 
 const HS_AUTH = [['Authorization', '=Bearer {{ $env.HUBSPOT_TOKEN }}']];
-const UA = 'Mozilla/5.0 (compatible; NexsaleLeadEngine/1.0; public Impressum lookup)';
+const UA = 'Mozilla/5.0 (compatible; SalesLeadEngine/1.0; public Impressum lookup)';
 
 function inboundLeads() {
-  const w = new Workflow('09_inbound_leads', 'Nexsale 09 – Inbound leads (quiz / Meta ads)', { description: 'Quiz or ad lead → dedupe → enrich → AI hot/warm/cold + 3-line call brief → call task + Slack + confirmation email.' });
+  const w = new Workflow('09_inbound_leads', 'Sales Lead Engine 09 – Inbound leads (quiz / Meta ads)', { description: 'Quiz or ad lead → dedupe → enrich → AI hot/warm/cold + 3-line call brief → call task + Slack + confirmation email.' });
   w.webhook('Inbound webhook', 'inbound-lead');
   w.at(0, 1);
   w.add('Quiz form (demo)', 'n8n-nodes-base.formTrigger', 2.2, {
@@ -103,7 +103,7 @@ return [{ json: { ref: p.lead.id, to: p.lead.fields.email, purpose: 'inbound con
 }
 
 function crmSync() {
-  const w = new Workflow('10_crm_sync', 'Nexsale 10 – CRM sync (HubSpot)', { description: 'Leads in Interested / Meeting booked / Meeting held / No-show → one contact, company and deal each. A later Not interested / STOP closes the existing deal (Closed lost). Search first, so re-runs never duplicate.' });
+  const w = new Workflow('10_crm_sync', 'Sales Lead Engine 10 – CRM sync (HubSpot)', { description: 'Leads in Interested / Meeting booked / Meeting held / No-show → one contact, company and deal each. A later Not interested / STOP closes the existing deal (Closed lost). Search first, so re-runs never duplicate.' });
   w.webhook('Sync now', 'crm-sync');
   w.at(0, 1);
   w.schedule('Every 15 minutes', { field: 'minutes', minutesInterval: 15 });
@@ -194,7 +194,7 @@ return M.airtable.updateBatches(plans.map((p, i) => ({ id: p.json.lead.id, field
 }
 
 function slackActions() {
-  const w = new Workflow('11_slack_actions', 'Nexsale 11 – Slack buttons (click 3 and approvals)', { description: 'Verifies the Slack signature, runs the action, then edits the message to "<Action> by <user> at <time>".' });
+  const w = new Workflow('11_slack_actions', 'Sales Lead Engine 11 – Slack buttons (click 3 and approvals)', { description: 'Verifies the Slack signature, runs the action, then edits the message to "<Action> by <user> at <time>".' });
   w.webhook('Slack interactivity', 'slack-actions', { rawBody: true });
   // the Control Center (16) triggers the same actions here, so Slack and the Control Center always behave identically;
   // local only (the tunnel lets only /webhook/slack-actions through) and authenticated with CONTROL_PASSWORD
@@ -292,7 +292,7 @@ return [{ json: out }];`);
 const m = $('Load meeting (cancel)').first().json;
 if (!['Booked', 'Reminded'].includes(m.fields.status)) throw new Error('Meeting ' + m.id + ' is ' + m.fields.status + ' – only booked meetings can be cancelled');
 const l = $('Load lead (cancel)').first().json;
-const req = M.calendly.cancellationRequest({ id: m.id, calendly_event_id: m.fields.calendly_event_id }, 'Der Termin wurde von Nexsale abgesagt. Wir melden uns für einen neuen Termin.');
+const req = M.calendly.cancellationRequest({ id: m.id, calendly_event_id: m.fields.calendly_event_id }, 'Der Termin wurde von Sales Lead Engine abgesagt. Wir melden uns für einen neuen Termin.');
 return [{ json: Object.assign(req, { company: l.fields.company_name || '', when: String(m.fields.start_time || '').slice(0, 16).replace('T', ' '),
   meeting: { records: [{ id: m.id, fields: { status: 'Cancelled' } }], typecast: true },
   lead: { records: [{ id: l.id, fields: { status: 'Interested' } }], typecast: true } }) }];`);
@@ -340,7 +340,7 @@ return [{ json: { ok: !!p.uuid && M.calendly.cancellationOk(r), problem: p.uuid 
 }
 
 function deleteLead() {
-  const w = new Workflow('12_delete_lead', 'Nexsale 12 – GDPR delete lead', { description: 'Webhook with an email: deletes the lead with its emails, replies, meetings, tasks and logs; keeps only a Blocklist entry.' });
+  const w = new Workflow('12_delete_lead', 'Sales Lead Engine 12 – GDPR delete lead', { description: 'Webhook with an email: deletes the lead with its emails, replies, meetings, tasks and logs; keeps only a Blocklist entry.' });
   w.webhook('Delete request', 'delete-lead', { responseMode: 'lastNode' });
   w.config();
   w.code('Validate', [], `

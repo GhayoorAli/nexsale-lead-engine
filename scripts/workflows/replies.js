@@ -2,7 +2,7 @@
 const { Workflow, CFG } = require('../n8n_builder');
 
 function replies() {
-  const w = new Workflow('07_replies', 'Nexsale 07 – Reply sorting', { description: 'Match → stop sequence → rules/AI category → branch. Interested ≥ 0.85 is answered automatically with the Calendly link.' });
+  const w = new Workflow('07_replies', 'Sales Lead Engine 07 – Reply sorting', { description: 'Match → stop sequence → rules/AI category → branch. Interested ≥ 0.85 is answered automatically with the Calendly link.' });
   w.webhook('Reply webhook', 'reply-ingest');
   w.config();
   w.code('Normalise', ['replies'], `
@@ -324,7 +324,7 @@ return [{ json: { ref: d.lead.id || 'unmatched', text: t } }];`);
 }
 
 function gmailInbox() {
-  const w = new Workflow('07a_gmail_inbox', 'Nexsale 07a – Gmail inbox (reply trigger)', { description: 'Polls the sender inbox every minute and hands each new mail to 07_replies. Needs the Gmail OAuth credential.' });
+  const w = new Workflow('07a_gmail_inbox', 'Sales Lead Engine 07a – Gmail inbox (reply trigger)', { description: 'Polls the sender inbox every minute and hands each new mail to 07_replies. Needs the Gmail OAuth credential.' });
   w.add('New mail in sender inbox', 'n8n-nodes-base.gmailTrigger', 1.2, {
     pollTimes: { item: [{ mode: 'everyMinute' }] }, simple: false, filters: { q: 'in:inbox -from:me newer_than:2d' }, options: {},
   }, { credentials: { gmailOAuth2: { id: 'REPLACE_WITH_CREDENTIAL_ID', name: 'Gmail sender' } } });
@@ -340,7 +340,7 @@ return M.inbox.toReplyPayloads($('New mail in sender inbox').all()).map((p) => (
 }
 
 function calendly() {
-  const w = new Workflow('07b_calendly', 'Nexsale 07b – Calendly bookings', { description: 'invitee.created → Meeting booked; invitee.canceled → Cancelled. The same webhook twice gives one meeting.' });
+  const w = new Workflow('07b_calendly', 'Sales Lead Engine 07b – Calendly bookings', { description: 'invitee.created → Meeting booked; invitee.canceled → Cancelled. The same webhook twice gives one meeting.' });
   w.webhook('Calendly webhook', 'calendly', { rawBody: true });
   w.config();
   w.code('Verify + parse', ['calendly'], `
@@ -416,7 +416,7 @@ return [{ json: { ref: 'calendly', text: ':grey_question: Calendly booking by ' 
 }
 
 function reminders() {
-  const w = new Workflow('07c_reminders', 'Nexsale 07c – Meeting reminders', { description: 'Hourly: reminder email 24 h before; 15 min after the start Slack asks "Held or no-show?".' });
+  const w = new Workflow('07c_reminders', 'Sales Lead Engine 07c – Meeting reminders', { description: 'Hourly: reminder email 24 h before; 15 min after the start Slack asks "Held or no-show?".' });
   w.schedule('Every hour', { field: 'hours', hoursInterval: 1 });
   w.at(0, 1);
   w.webhook('Run now', 'reminders-run');
@@ -465,7 +465,7 @@ return M.airtable.updateBatches($('Ask held or no-show').all().filter((i) => i.j
 }
 
 function calendlyPoll() {
-  const w = new Workflow('07d_calendly_poll', 'Nexsale 07d – Calendly poll (free plan)', { description: 'Calendly free plan has no webhooks: every 3 minutes read new/cancelled bookings and hand them to 07b_calendly.' });
+  const w = new Workflow('07d_calendly_poll', 'Sales Lead Engine 07d – Calendly poll (free plan)', { description: 'Calendly free plan has no webhooks: every 3 minutes read new/cancelled bookings and hand them to 07b_calendly.' });
   w.schedule('Every 3 minutes', { field: 'minutes', minutesInterval: 3 });
   w.at(0, 1);
   w.webhook('Poll now', 'calendly-poll');

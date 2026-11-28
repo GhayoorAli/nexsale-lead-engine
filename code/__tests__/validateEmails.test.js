@@ -1,6 +1,6 @@
 const V = require('../validateEmails');
 
-const footer = V.buildFooter({ sender_company_footer: 'Nexsale GmbH · Musterstraße 1, 10115 Berlin · GF: Max Muster · HRB 000000 B' });
+const footer = V.buildFooter({ sender_company_footer: 'Sales Lead Engine · Musterstraße 1, 10115 Berlin · GF: Max Muster · HRB 000000 B' });
 // sample message text: n words, the last one a question (every email needs a closing call to action)
 // (two paragraphs, as a real first email needs; the word count is unchanged)
 const body = (n) => Array.from({ length: n }, (_, i) => 'Wort' + i).map((w, i) => (i === Math.floor(n / 2) ? '\n\n' + w : w)).join(' ').replace(/ \n\n/, '\n\n') + '?';
@@ -98,15 +98,15 @@ test('salutationLine: Herr/Frau only from the Impressum, never guessed', () => {
 });
 
 test('buildSignature: full block, empty fields left out', () => {
-  expect(V.buildSignature({ sender_name: 'Anna Berger', sender_title: 'Business Development', sender_company: 'Nexsale GmbH', sender_phone: '+49 30 1234567', sender_website: 'https://www.nexsale.de/' }))
-    .toBe('Mit freundlichen Grüßen\n\nAnna Berger\nBusiness Development\nNexsale GmbH\nTel. +49 30 1234567 · www.nexsale.de');
+  expect(V.buildSignature({ sender_name: 'Anna Berger', sender_title: 'Business Development', sender_company: 'Sales Lead Engine', sender_phone: '+49 30 1234567', sender_website: 'https://www.sales-lead-engine.example/' }))
+    .toBe('Mit freundlichen Grüßen\n\nAnna Berger\nBusiness Development\nSales Lead Engine\nTel. +49 30 1234567 · www.sales-lead-engine.example');
   expect(V.buildSignature({ sender_name: 'Anna Berger' })).toBe('Mit freundlichen Grüßen\n\nAnna Berger');
   expect(V.buildSignature()).toBe('Mit freundlichen Grüßen\n\nAnna Berger');
 });
 
 test('word limit counts the message only, not salutation, signature or footer', () => {
   const msg = Array(42).fill('Wort').join(' ') + '\n\n' + Array(43).fill('Wort').join(' ') + '?';
-  const sig = V.buildSignature({ sender_name: 'Anna Berger', sender_title: 'Business Development Manager', sender_company: 'Nexsale GmbH', sender_phone: '+49 30 1234567', sender_website: 'nexsale.de' });
+  const sig = V.buildSignature({ sender_name: 'Anna Berger', sender_title: 'Business Development Manager', sender_company: 'Sales Lead Engine', sender_phone: '+49 30 1234567', sender_website: 'sales-lead-engine.example' });
   const body = V.appendFooter(V.ensureFrame(msg, { contactName: 'Sükrü Oral', contactSalutation: 'Herr', signature: sig }), V.buildFooter());
   expect(V.messageText(body)).toBe(msg);
   expect(V.validateEmail({ step: 1, subject: 'S', body }, { senderName: 'Anna Berger', requireFooter: true })).toEqual([]);
@@ -137,8 +137,8 @@ test('a first email of 40+ words must not be one block of text', () => {
 });
 
 test('buildFooter: company details, data source (GDPR) and STOP opt-out', () => {
-  const f = V.buildFooter({ sender_company_footer: 'Nexsale GmbH · Musterstr. 1, 10115 Berlin · HRB 1 B' });
-  expect(f.split('\n')).toEqual(['-- ', 'Nexsale GmbH · Musterstr. 1, 10115 Berlin · HRB 1 B',
+  const f = V.buildFooter({ sender_company_footer: 'Sales Lead Engine · Musterstr. 1, 10115 Berlin · HRB 1 B' });
+  expect(f.split('\n')).toEqual(['-- ', 'Sales Lead Engine · Musterstr. 1, 10115 Berlin · HRB 1 B',
     'Ihre geschäftlichen Kontaktdaten stammen aus dem öffentlichen Impressum Ihrer Website.', 'Antworten Sie mit STOP, wenn Sie keine weiteren E-Mails erhalten möchten.']);
   expect(f).toContain(V.FOOTER_MARKER);
 });
@@ -146,7 +146,7 @@ test('buildFooter: company details, data source (GDPR) and STOP opt-out', () => 
 test('appendFooter is idempotent; buildFooter defaults', () => {
   const once = V.appendFooter('Text', footer);
   expect(V.appendFooter(once, footer)).toBe(once);
-  expect(V.buildFooter()).toMatch(/Nexsale GmbH/);
+  expect(V.buildFooter()).toMatch(/Sales Lead Engine/);
   expect(V.buildFooter({ name: 'Real Service GmbH' })).toMatch(/Real Service GmbH/);
   expect(V.stripFooter('a\n-- \nfooter')).toBe('a');
 });
@@ -170,7 +170,7 @@ test('countWords ignores punctuation-only tokens', () => {
   expect(V.countWords('')).toBe(0);
 });
 
-describe("Nexsale's own rules (blog): follow-ups max 50 words, subject max 5 words", () => {
+describe("Sales Lead Engine's own rules (blog): follow-ups max 50 words, subject max 5 words", () => {
   const msg = (n) => Array.from({ length: n }, (_, i) => 'Wort' + i).map((w, i) => (i === Math.floor(n / 2) ? '\n\n' + w : w)).join(' ').replace(/ \n\n/, '\n\n') + '?';
   const mail = (step, n, subject) => ({ step, subject: subject || 'Neue Kunden für Pankow', body: V.ensureFrame(msg(n), { contactName: 'A B' }) });
   test('follow-up: 50 words ok, 51 rejected; first email may have up to 89', () => {

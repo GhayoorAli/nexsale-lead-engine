@@ -1,6 +1,6 @@
 {
   "id": "NxsWf00ErrorHndl",
-  "name": "Nexsale 00 – Error handler",
+  "name": "Sales Lead Engine 00 – Error handler",
   "active": false,
   "versionId": "15c28d68-a72f-4b5e-8452-ad8299ce2131",
   "nodes": [
@@ -168,7 +168,7 @@
   "staticData": null,
   "meta": {
     "templateCredsSetupCompleted": false,
-    "nexsaleFile": "00_error_handler",
+    "leadEngineFile": "00_error_handler",
     "description": "Error Workflow of every other workflow: writes Logs and alerts Slack."
   },
   "pinData": {},

@@ -22,8 +22,8 @@ sys.path.insert(0, str(ROOT / "tests"))
 from lib import FIX, Mock, Stack, fixture  # noqa: E402
 
 SIGNING_SECRET = "test_signing_secret_not_real"  # from tests/test.env (test-only value)
-PROSPECT = "prospect.test@nexsale-demo.test"
-SENDER = "sender.test@nexsale-demo.test"
+PROSPECT = "prospect.test@sales-lead-engine-demo.test"
+SENDER = "sender.test@sales-lead-engine-demo.test"
 AUTH = ("admin", "test-control-password-1")  # Control Center login from tests/test.env (test-only value)
 
 
@@ -82,7 +82,7 @@ def seed_emails(mock, leads, status="Approved", quality=88):
             recs.append({"key": f"{l['fields']['company_name']} · step {step}", "lead": [l["id"]], "lead_record_id": l["id"],
                          "campaign_record_id": l["fields"]["campaign_record_id"], "step": step, "subject": f"Betreff {step} für {l['fields']['company_name']}",
                          "subject_b": "Alternativer Betreff" if step == 1 else None, "approved": quality >= 80, "quality_score": quality, "status": status,
-                         "body": f"Guten Tag,\n\nText für Schritt {step}.\n\nViele Grüße\nAnna Berger\n\n-- \nNexsale GmbH (Demo)\nAntworten Sie mit STOP, wenn Sie keine weiteren E-Mails erhalten möchten."})
+                         "body": f"Guten Tag,\n\nText für Schritt {step}.\n\nViele Grüße\nAnna Berger\n\n-- \nSales Lead Engine (Demo)\nAntworten Sie mit STOP, wenn Sie keine weiteren E-Mails erhalten möchten."})
     return mock.seed("Emails", recs)
 
 
@@ -163,9 +163,9 @@ def t00_error_handler(stack, mock):
     c.ok(st.get("02_lead_sourcing") == ["error"], "02 execution status error", st)
     c.ok("00_error_handler" in st and st["00_error_handler"] == ["success"], "error workflow ran", st)
     msgs = [m.get("text", "") for m in s["slack_webhook"]]
-    c.ok(any("Nexsale 02" in m and "Node:" in m and "500" in m for m in msgs), "Slack alert names the workflow, the node and the error", msgs)
+    c.ok(any("Sales Lead Engine 02" in m and "Node:" in m and "500" in m for m in msgs), "Slack alert names the workflow, the node and the error", msgs)
     logs = mock.table("Logs")
-    c.ok(len(logs) == 1 and logs[0]["level"] == "error" and "Nexsale 02" in logs[0]["workflow"], "error written to Logs", logs)
+    c.ok(len(logs) == 1 and logs[0]["level"] == "error" and "Sales Lead Engine 02" in logs[0]["workflow"], "error written to Logs", logs)
     c.ok(len(mock.table("Leads")) == 0, "no partial leads written", len(mock.table("Leads")))
     return c
 
@@ -315,7 +315,7 @@ def t04_ai_emails(stack, mock):
     c.ok(all(e.get("quality_score") and e.get("approved") for l in approved for e in per[l["id"]]), "quality score set and passed (80+)")
     c.ok(all("Antworten Sie mit STOP" in e["body"] for e in E), "legal footer on every email")
     sal = ("Sehr geehrter Herr ", "Sehr geehrte Frau ", "Guten Tag ", "Sehr geehrte Damen und Herren,")
-    sig = "Mit freundlichen Grüßen\n\nAnna Berger\nBusiness Development\nNexsale GmbH (Demo)\nTel. +49 30 0000000 · nexsale.example"
+    sig = "Mit freundlichen Grüßen\n\nAnna Berger\nBusiness Development\nSales Lead Engine (Demo)\nTel. +49 30 0000000 · sales-lead-engine.example"
     c.ok(all(e["body"].startswith(sal) and e["body"].count("Mit freundlichen Grüßen") == 1 and sig in e["body"] for e in E),
          "professional frame on every email: one formal salutation, one sign-off, full signature", [e["body"][:60] for e in E[:2]])
     c.ok(all("öffentlichen Impressum" in e["body"] and "Viele Grüße" not in e["body"] for e in E), "footer names the data source (GDPR); no informal sign-off left from the AI")
@@ -632,7 +632,7 @@ def t07b_calendly(stack, mock):
     mock_patch(mock, "Leads", lead["id"], {"status": "Interested"})
     created = fixture("webhooks/calendly_invitee_created.json")
     created["payload"]["email"] = PROSPECT
-    created["payload"]["tracking"] = {"utm_source": "nexsale", "utm_content": lead["id"]}
+    created["payload"]["tracking"] = {"utm_source": "sales-lead-engine", "utm_content": lead["id"]}
     created["payload"]["questions_and_answers"] = [{"question": "Fläche in m²", "answer": "ca. 3.000"}]
     _, ex, st = run(stack, lambda: stack.webhook("calendly", created), expect=["07b_calendly"])
     M = mock.table("Meetings")
@@ -1023,7 +1023,7 @@ def t11_slack(stack, mock):
     mock.reset()
     camp, lead, em = seed_contacted_lead(mock)
     rep = mock.seed("Replies", [{"key": "r", "lead": [lead["id"]], "lead_record_id": lead["id"], "category": "Interested", "ai_confidence": 0.8, "subject": "Re: [TEST] Unterhaltsreinigung",
-                                 "thread_id": "thr-test-1", "suggested_reply": "Gerne, hier ist der Link: https://calendly.com/nexsale-demo/15min", "from_email": PROSPECT}])[0]
+                                 "thread_id": "thr-test-1", "suggested_reply": "Gerne, hier ist der Link: https://calendly.com/sales-lead-engine-demo/15min", "from_email": PROSPECT}])[0]
     posted = __import__("requests").post(mock.base + "/slack/api/chat.postMessage", json={"channel": "C0LEADS", "text": "Interested reply"}, timeout=5).json()
     body, headers = slack_signed(slack_click("reply_approve", f"reply_approve|{rep['id']}", ts=posted["ts"]))
     run(stack, lambda: stack.webhook("slack-actions", raw=body, headers=headers), expect=["11_slack_actions"])

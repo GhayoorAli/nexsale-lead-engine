@@ -2,14 +2,14 @@
 const { Workflow, CFG } = require('../n8n_builder');
 
 function campaignSetup() {
-  const w = new Workflow('01_campaign_setup', 'Nexsale 01 – Campaign setup (click 1)', { description: 'Form trigger: the first of three clicks. Creates the campaign and starts sourcing.' });
+  const w = new Workflow('01_campaign_setup', 'Sales Lead Engine 01 – Campaign setup (click 1)', { description: 'Form trigger: the first of three clicks. Creates the campaign and starts sourcing.' });
   w.add('Campaign form', 'n8n-nodes-base.formTrigger', 2.2, {
     formTitle: 'Neue Outbound-Kampagne',
     formDescription: 'Klick 1 von 3. Nach dem Absenden laufen Sourcing, Anreicherung und KI-E-Mails automatisch. Sie erhalten eine "Campaign ready"-Nachricht in Slack.',
     formFields: {
       values: [
         { fieldLabel: 'Campaign name', placeholder: 'Cleaning companies Berlin', requiredField: true },
-        { fieldLabel: 'Client', placeholder: 'leer = Nexsale (eigene Akquise) · oder z. B. Real Service GmbH' },
+        { fieldLabel: 'Client', placeholder: 'leer = Sales Lead Engine (eigene Akquise) · oder z. B. Real Service GmbH' },
         { fieldLabel: 'Industry (search term)', placeholder: 'Reinigungsunternehmen', requiredField: true },
         { fieldLabel: 'City', placeholder: 'Berlin', requiredField: true },
         { fieldLabel: 'Company size range', fieldType: 'dropdown', fieldOptions: { values: [{ option: '1-9' }, { option: '10-49' }, { option: '50-249' }, { option: '250+' }] }, requiredField: true },
@@ -35,7 +35,7 @@ return [{ json: r }];`);
   w.code('Build campaign', ['airtable'], `
 const c = $('Validate form').first().json.campaign;
 const clients = M.airtable.fromItems($('Load Clients').all());
-// "Client" field: the client by name; empty → the default client (Nexsale itself for own outreach), else the first one
+// "Client" field: the client by name; empty → the default client (Sales Lead Engine itself for own outreach), else the first one
 const client = clients.find((x) => c.client && String(x.name).toLowerCase() === c.client.toLowerCase())
   || (c.client ? null : (clients.find((x) => x.is_default) || clients[0]));
 if (c.client && !client) throw new Error('Unknown client "' + c.client + '" – use the exact name from the Clients table');
@@ -58,7 +58,7 @@ return [{ json: { records: [{ fields: {
 }
 
 function leadSourcing() {
-  const w = new Workflow('02_lead_sourcing', 'Nexsale 02 – Lead sourcing (Google Places)', { description: 'Max leads from the form decides the size: Google is searched page by page (20 per page) and stops as soon as enough companies are found. Max leads 10 = 1 request.' });
+  const w = new Workflow('02_lead_sourcing', 'Sales Lead Engine 02 – Lead sourcing (Google Places)', { description: 'Max leads from the form decides the size: Google is searched page by page (20 per page) and stops as soon as enough companies are found. Max leads 10 = 1 request.' });
   w.webhook('Campaign webhook', 'lead-sourcing');
   w.config();
   w.atGet('Load campaign', 'Campaigns', "$('Campaign webhook').first().json.body.campaign_record_id");
@@ -124,7 +124,7 @@ return [{ json: { ref: s.campaign_record_id, text: ':mag: ' + s.leads + ' leads 
 }
 
 function campaignStatus() {
-  const w = new Workflow('01b_campaign_status', 'Nexsale 01b – Campaign status page', { description: 'GET /webhook/campaign-status?id=<campaign>: the page the form lands on after click 1. Live progress, refreshes itself until the campaign is Ready.' });
+  const w = new Workflow('01b_campaign_status', 'Sales Lead Engine 01b – Campaign status page', { description: 'GET /webhook/campaign-status?id=<campaign>: the page the form lands on after click 1. Live progress, refreshes itself until the campaign is Ready.' });
   w.webhook('Status request', 'campaign-status', { method: 'GET', responseMode: 'responseNode' });
   w.basicLogin('Status request');
   w.config();

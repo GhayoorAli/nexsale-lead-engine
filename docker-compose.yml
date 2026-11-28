@@ -1,4 +1,4 @@
-# n8n + Postgres for the Nexsale Lead Engine. Timezone Europe/Berlin everywhere.
+# n8n + Postgres for the Sales Lead Engine. Timezone Europe/Berlin everywhere.
 # Real use:   docker compose up -d                      (reads .env)
 #             With COMPOSE_PROFILES=tunnel in .env this also starts the ngrok tunnel on your fixed
 #             NGROK_DOMAIN, so the public URL (Slack, Calendly, forms) never changes.

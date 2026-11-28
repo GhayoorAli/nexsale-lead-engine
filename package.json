@@ -1,8 +1,8 @@
 {
-  "name": "nexsale-lead-engine",
+  "name": "sales-lead-engine",
   "version": "1.0.0",
   "private": true,
-  "description": "Automated B2B outbound pipeline in n8n (demo for Nexsale GmbH)",
+  "description": "Automated B2B outbound pipeline in n8n (demo project)",
   "scripts": {
     "test": "jest --coverage --json --outputFile=tests/results/jest.json && node scripts/write_test_report.js",
     "test:unit": "jest --coverage",
